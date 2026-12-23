@@ -1032,6 +1032,33 @@
     }
     .upload-btn:hover { border-color: var(--accent); }
 
+    .inspector-save-bar {
+      position: sticky;
+      bottom: -12px;
+      margin: 14px -12px -12px;
+      padding: 10px 12px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-strong);
+      z-index: 15;
+    }
+    .btn-save-block {
+      width: 100%;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald);
+      color: #052e16;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .btn-save-block:hover { filter: brightness(1.06); }
+    .btn-save-block:active { transform: scale(0.98); }
+
     /* ============================================================
        MODALS & TOAST
        ============================================================ */
@@ -1971,6 +1998,10 @@
         } catch (e) {
           saveStatusEl.textContent = '● Unsaved';
         }
+      }
+
+      function saveCurrentProject() {
+        saveToStorage();
       }
 
       function loadFromStorage() {
@@ -3111,8 +3142,187 @@
           html += fieldRange('Height', 'height', b.height || 28, 4, 160, 'px');
         }
 
+        html += `<div class="inspector-save-bar">
+          <button type="button" id="saveBlockChangesBtn" class="btn-save-block">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Save Changes</span>
+          </button>
+        </div>`;
+
         inspectorPanelEl.innerHTML = html;
         bindBlockInspectorEvents(b);
+      }
+
+      function bindBlockInspectorEvents(initialBlock) {
+        const targetId = initialBlock ? initialBlock.id : selectedBlockId;
+        const getLiveBlock = () => {
+          const pg = getActivePage();
+          return pg.blocks.find(x => x.id === targetId) || null;
+        };
+
+        const applyFieldValue = (el, liveBlock) => {
+          if (!liveBlock) return;
+          const prop = el.dataset.prop;
+          if (!prop) return;
+          const dtype = el.dataset.type;
+
+          if (dtype === 'bool' || el.type === 'checkbox') {
+            liveBlock[prop] = Boolean(el.checked);
+          } else if (dtype === 'number' || el.type === 'range' || el.type === 'number') {
+            const num = Number(el.value);
+            if (!Number.isNaN(num)) liveBlock[prop] = num;
+            const lbl = inspectorPanelEl.querySelector(`.range-val[data-for="${prop}"]`);
+            if (lbl) lbl.textContent = el.value;
+          } else {
+            liveBlock[prop] = el.value;
+            if (prop === 'fontFamily') {
+              const gFont = extractGoogleFontName(el.value);
+              if (gFont) loadGoogleFont(gFont);
+            }
+          }
+
+          if (el.type === 'color') {
+            const txt = inspectorPanelEl.querySelector(`input[type="text"][data-prop="${prop}"]`);
+            if (txt) txt.value = el.value;
+          } else if (el.type === 'text' && /^#[0-9a-fA-F]{6}$/.test(el.value)) {
+            const col = inspectorPanelEl.querySelector(`input[type="color"][data-prop="${prop}"]`);
+            if (col) col.value = el.value;
+          }
+        };
+
+        // Bind live input + change listeners to every [data-prop] control
+        inspectorPanelEl.querySelectorAll('[data-prop]').forEach(el => {
+          const handler = () => {
+            const liveBlock = getLiveBlock();
+            if (!liveBlock) return;
+            applyFieldValue(el, liveBlock);
+            renderCanvas();
+            saveCurrentProject();
+          };
+          el.addEventListener('input', handler);
+          el.addEventListener('change', handler);
+        });
+
+        // Clear color to transparent buttons
+        inspectorPanelEl.querySelectorAll('[data-clear-color]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const liveBlock = getLiveBlock();
+            if (!liveBlock) return;
+            const prop = btn.dataset.clearColor;
+            liveBlock[prop] = 'transparent';
+            const txt = inspectorPanelEl.querySelector(`input[type="text"][data-prop="${prop}"]`);
+            if (txt) txt.value = 'transparent';
+            renderCanvas();
+            saveCurrentProject();
+          });
+        });
+
+        // Heading level segmented buttons (H1/H2/H3)
+        inspectorPanelEl.querySelectorAll('[data-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const liveBlock = getLiveBlock();
+            if (!liveBlock) return;
+            liveBlock.tag = btn.dataset.tag;
+            inspectorPanelEl.querySelectorAll('[data-tag]').forEach(x => x.classList.toggle('active', x === btn));
+            renderCanvas();
+            saveCurrentProject();
+          });
+        });
+
+        // Alignment segmented buttons (left/center/right)
+        inspectorPanelEl.querySelectorAll('[data-align]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const liveBlock = getLiveBlock();
+            if (!liveBlock) return;
+            liveBlock.align = btn.dataset.align;
+            inspectorPanelEl.querySelectorAll('[data-align]').forEach(x => x.classList.toggle('active', x === btn));
+            renderCanvas();
+            saveCurrentProject();
+          });
+        });
+
+        // Custom Google Font apply button for block
+        const applyFontBtn = inspectorPanelEl.querySelector('[data-apply-google-font="fontFamily"]');
+        const customFontInput = inspectorPanelEl.querySelector('[data-custom-font-input="fontFamily"]');
+        if (applyFontBtn && customFontInput) {
+          applyFontBtn.addEventListener('click', () => {
+            const liveBlock = getLiveBlock();
+            if (!liveBlock) return;
+            const name = customFontInput.value.trim();
+            if (!name) return;
+            loadGoogleFont(name);
+            liveBlock.fontFamily = `"${name}", sans-serif`;
+            renderCanvas();
+            renderInspector();
+            saveCurrentProject();
+            showToast('Applied Google Font: ' + name);
+          });
+        }
+
+        // Local image upload inside Image block inspector
+        const imgFileInput = document.getElementById('inspImageFile');
+        if (imgFileInput) {
+          imgFileInput.addEventListener('change', (e) => {
+            const liveBlock = getLiveBlock();
+            const file = e.target.files?.[0];
+            if (!liveBlock || !file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              liveBlock.src = ev.target.result;
+              renderCanvas();
+              renderInspector();
+              saveCurrentProject();
+              showToast('Image updated');
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+          });
+        }
+
+        // Delete button inside Block Inspector
+        const delBtn = document.getElementById('inspDeleteBtn');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => {
+            const pg = getActivePage();
+            const idx = pg.blocks.findIndex(x => x.id === targetId);
+            if (idx === -1) return;
+            pg.blocks.splice(idx, 1);
+            selectedBlockId = pg.blocks[0]?.id || null;
+            renderAll();
+            saveCurrentProject();
+            showToast('Block deleted');
+          });
+        }
+
+        // Prominent sticky "Save Changes" button
+        const saveBtn = document.getElementById('saveBlockChangesBtn');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', () => {
+            const liveBlock = getLiveBlock();
+            if (!liveBlock) return;
+
+            // Explicitly flush all current inspector fields into the live block object
+            inspectorPanelEl.querySelectorAll('[data-prop]').forEach(el => {
+              applyFieldValue(el, liveBlock);
+            });
+
+            // Also apply custom Google Font if user typed one without clicking Apply
+            if (customFontInput && customFontInput.value.trim()) {
+              const name = customFontInput.value.trim();
+              loadGoogleFont(name);
+              liveBlock.fontFamily = `"${name}", sans-serif`;
+            }
+
+            renderCanvas();
+            saveCurrentProject();
+            showToast('Block changes saved');
+
+            // Auto-close bottom-sheet drawer on mobile so user sees updated block immediately
+            if (window.innerWidth < 900) {
+              setDrawer(null);
+            }
+          });
+        }
       }
 
       function bindPageInspectorEvents() {
