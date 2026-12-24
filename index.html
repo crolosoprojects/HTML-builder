@@ -981,6 +981,9 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+    .color-swatch.is-transparent {
+      opacity: 0.45;
+    }
     .seg-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1635,6 +1638,57 @@
       const PROJECTS_KEY = 'pagecraft_saved_projects_v1';
       const FOLDERS_KEY = 'pagecraft_project_folders_v1';
       const ACTIVE_PROJECT_KEY = 'pagecraft_active_project_id_v1';
+
+      /* ============================================================
+         FEATURE: InspectorStyleControls
+         ============================================================ */
+      const InspectorStyleControls = (() => {
+        const HEX6_RE = /^#([0-9a-fA-F]{6})$/;
+        const HEX3_RE = /^#([0-9a-fA-F]{3})$/;
+
+        function toHex6(input, fallback = '#000000') {
+          const raw = String(input ?? '').trim();
+          if (!raw || raw.toLowerCase() === 'transparent') return fallback;
+          if (HEX6_RE.test(raw)) return raw.toLowerCase();
+          const m3 = raw.match(HEX3_RE);
+          if (m3) return '#' + m3[1].split('').map((c) => c + c).join('').toLowerCase();
+          const rgb = raw.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+          if (rgb) {
+            return '#' + [rgb[1], rgb[2], rgb[3]]
+              .map((n) => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0'))
+              .join('');
+          }
+          return fallback;
+        }
+
+        function isTransparent(val) {
+          return String(val ?? '').trim().toLowerCase() === 'transparent';
+        }
+
+        function syncColorRow(container, prop, rawVal, fromSwatch) {
+          if (!container) return;
+          const row = container.querySelector(`.color-row [data-prop="${prop}"]`)?.closest('.color-row');
+          if (!row) return;
+          const swatch = row.querySelector('input[type="color"][data-role="swatch"]') || row.querySelector('input[type="color"]');
+          const hexInput = row.querySelector('input[type="text"][data-role="hex"]') || row.querySelector('input[type="text"]');
+          const clean = String(rawVal ?? '').trim();
+
+          if (fromSwatch) {
+            if (hexInput && document.activeElement !== hexInput) hexInput.value = clean;
+            if (swatch) swatch.classList.remove('is-transparent');
+          } else if (isTransparent(clean)) {
+            if (swatch) swatch.classList.add('is-transparent');
+          } else {
+            const hex = toHex6(clean, '');
+            if (hex && swatch) {
+              swatch.value = hex;
+              swatch.classList.remove('is-transparent');
+            }
+          }
+        }
+
+        return { toHex6, isTransparent, syncColorRow };
+      })();
 
       const BLOCK_CATALOG = [
         { type: 'heading', label: 'Heading', desc: 'Title H1/H2/H3', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4v16M18 4v16M6 12h12"/></svg>' },
@@ -2894,12 +2948,13 @@
       }
 
       function fieldColor(label, prop, value, allowTransparent) {
-        const safeHex = (value && value.startsWith('#') && value.length === 7) ? value : '#ffffff';
+        const isTrans = allowTransparent && InspectorStyleControls.isTransparent(value);
+        const safeHex = InspectorStyleControls.toHex6(value, '#ffffff');
         return `<div class="form-group">
           <label class="form-label">${label}</label>
           <div class="color-row">
-            <input type="color" class="color-swatch" data-prop="${prop}" value="${safeHex}" />
-            <input type="text" class="form-input" data-prop="${prop}" value="${escapeHtml(value || '')}" placeholder="#000000" />
+            <input type="color" class="color-swatch ${isTrans ? 'is-transparent' : ''}" data-prop="${prop}" data-role="swatch" value="${safeHex}" />
+            <input type="text" class="form-input" data-prop="${prop}" data-role="hex" value="${escapeHtml(value || '')}" placeholder="${allowTransparent ? '#000000 or transparent' : '#000000'}" />
             ${allowTransparent ? `<button type="button" class="btn-top" data-clear-color="${prop}" style="height:32px;font-size:10px;padding:0 7px;">Clear</button>` : ''}
           </div>
         </div>`;
@@ -3240,11 +3295,9 @@
           }
 
           if (el.type === 'color') {
-            const txt = inspectorPanelEl.querySelector(`input[type="text"][data-prop="${prop}"]`);
-            if (txt) txt.value = el.value;
-          } else if (el.type === 'text' && /^#[0-9a-fA-F]{6}$/.test(el.value)) {
-            const col = inspectorPanelEl.querySelector(`input[type="color"][data-prop="${prop}"]`);
-            if (col) col.value = el.value;
+            InspectorStyleControls.syncColorRow(inspectorPanelEl, prop, el.value, true);
+          } else if (el.type === 'text') {
+            InspectorStyleControls.syncColorRow(inspectorPanelEl, prop, el.value, false);
           }
         };
 
@@ -3284,8 +3337,10 @@
             liveBlock[prop] = 'transparent';
             const txt = inspectorPanelEl.querySelector(`input[type="text"][data-prop="${prop}"]`);
             if (txt) txt.value = 'transparent';
+            InspectorStyleControls.syncColorRow(inspectorPanelEl, prop, 'transparent', false);
             renderCanvas();
             saveCurrentProject();
+            showToast('Background cleared');
           });
         });
 
@@ -3400,11 +3455,9 @@
               if (lbl) lbl.textContent = el.value;
             }
             if (el.type === 'color') {
-              const txt = inspectorPanelEl.querySelector(`input[type="text"][data-prop="${prop}"]`);
-              if (txt) txt.value = el.value;
-            } else if (el.type === 'text' && /^#[0-9a-fA-F]{6}$/.test(el.value)) {
-              const col = inspectorPanelEl.querySelector(`input[type="color"][data-prop="${prop}"]`);
-              if (col) col.value = el.value;
+              InspectorStyleControls.syncColorRow(inspectorPanelEl, prop, el.value, true);
+            } else if (el.type === 'text') {
+              InspectorStyleControls.syncColorRow(inspectorPanelEl, prop, el.value, false);
             }
             renderCanvas();
             saveToStorage();
@@ -3435,9 +3488,9 @@
         bindBn('bannerTextInput', el => { bn.text = el.value; });
         bindBn('bannerUrlInput', el => { bn.url = el.value; });
         bindBn('bannerBgColor', el => { bn.bgColor = el.value; document.getElementById('bannerBgText').value = el.value; });
-        bindBn('bannerBgText', el => { bn.bgColor = el.value; if (/^#[0-9a-fA-F]{6}$/.test(el.value)) document.getElementById('bannerBgColor').value = el.value; });
+        bindBn('bannerBgText', el => { bn.bgColor = el.value; const hex = InspectorStyleControls.toHex6(el.value, ''); if (hex) document.getElementById('bannerBgColor').value = hex; });
         bindBn('bannerTextColor', el => { bn.textColor = el.value; document.getElementById('bannerTextColorVal').value = el.value; });
-        bindBn('bannerTextColorVal', el => { bn.textColor = el.value; if (/^#[0-9a-fA-F]{6}$/.test(el.value)) document.getElementById('bannerTextColor').value = el.value; });
+        bindBn('bannerTextColorVal', el => { bn.textColor = el.value; const hex = InspectorStyleControls.toHex6(el.value, ''); if (hex) document.getElementById('bannerTextColor').value = hex; });
         bindBn('bannerFsRange', el => { bn.fontSize = Number(el.value); document.getElementById('bannerFsVal').textContent = el.value; });
 
         const nv = state.page.navbar;
@@ -3450,9 +3503,9 @@
         bindNv('navbarLogoUrl', el => { nv.logoUrl = el.value; });
         bindNv('navbarFullBannerMode', el => { nv.fullBannerMode = el.checked; }, 'change');
         bindNv('navbarBgColor', el => { nv.bgColor = el.value; const t = document.getElementById('navbarBgText'); if (t) t.value = el.value; });
-        bindNv('navbarBgText', el => { nv.bgColor = el.value; const c = document.getElementById('navbarBgColor'); if (c && /^#[0-9a-fA-F]{6}$/.test(el.value)) c.value = el.value; });
+        bindNv('navbarBgText', el => { nv.bgColor = el.value; const c = document.getElementById('navbarBgColor'); const hex = InspectorStyleControls.toHex6(el.value, ''); if (c && hex) c.value = hex; });
         bindNv('navbarTextColor', el => { nv.textColor = el.value; document.getElementById('navbarTextColorVal').value = el.value; });
-        bindNv('navbarTextColorVal', el => { nv.textColor = el.value; if (/^#[0-9a-fA-F]{6}$/.test(el.value)) document.getElementById('navbarTextColor').value = el.value; });
+        bindNv('navbarTextColorVal', el => { nv.textColor = el.value; const hex = InspectorStyleControls.toHex6(el.value, ''); if (hex) document.getElementById('navbarTextColor').value = hex; });
         bindNv('navbarShowMenu', el => { nv.showMenu = el.checked; }, 'change');
         bindNv('navbarShowSearch', el => { nv.showSearch = el.checked; }, 'change');
 
