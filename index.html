@@ -193,7 +193,6 @@
       overflow: hidden;
     }
 
-    /* LEFT SIDEBAR (Block Palette) & RIGHT SIDEBAR (Inspector) */
     .drawer-panel {
       background: var(--bg-panel);
       display: flex;
@@ -202,7 +201,6 @@
       overflow: hidden;
     }
 
-    /* Desktop 3-column studio (>= 900px) */
     @media (min-width: 900px) {
       .sidebar-left {
         width: 248px;
@@ -222,7 +220,6 @@
       }
     }
 
-    /* Mobile Canvas-First + Slide-Up Bottom Sheet Drawers (< 900px) */
     @media (max-width: 899px) {
       .workspace {
         padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px));
@@ -308,7 +305,6 @@
       transform: scale(0.95);
     }
 
-    /* Panel Headers & Tabs */
     .panel-header {
       padding: 10px 14px;
       border-bottom: 1px solid var(--border);
@@ -384,7 +380,6 @@
       background: var(--bg-panel);
     }
 
-    /* Block Palette Grid */
     .palette-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -427,7 +422,7 @@
     .palette-desc { font-size: 10px; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
 
     /* ============================================================
-       CENTER LIVE CANVAS AREA (ALWAYS VISIBLE BY DEFAULT)
+       CENTER LIVE CANVAS AREA
        ============================================================ */
     .canvas-area {
       flex: 1;
@@ -439,7 +434,6 @@
       overflow: hidden;
     }
 
-    /* Compact Viewport Switcher Bar right above the canvas */
     .viewport-bar {
       display: flex;
       align-items: center;
@@ -495,7 +489,6 @@
       color: #052e16;
     }
 
-    /* Scrollable Canvas Stage */
     .canvas-scroll {
       flex: 1;
       min-height: 0;
@@ -530,7 +523,6 @@
       transition: max-width 0.25s ease, border-radius 0.25s ease, border-width 0.25s ease;
     }
 
-    /* Device Frames */
     #canvasFrame.vp-tablet {
       max-width: 768px;
       border: 8px solid #1e293b;
@@ -611,14 +603,23 @@
       min-height: 280px;
     }
 
-    /* Container-based responsive rules for Mobile preview */
     #canvasFrame.vp-mobile #pageBodyInner { padding: 18px 12px !important; }
     #canvasFrame.vp-mobile .pc-cols { grid-template-columns: 1fr !important; }
     #canvasFrame.vp-mobile h1 { font-size: clamp(22px, 6.5vw, 30px) !important; }
     #canvasFrame.vp-mobile h2 { font-size: clamp(18px, 5vw, 24px) !important; }
     #canvasFrame.vp-tablet #pageBodyInner { padding: 24px 18px !important; }
 
-    /* Live Banner & Navbar Chrome inside Canvas */
+    /* Masked link styling */
+    a.pc-masked-link {
+      color: #4f46e5;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    a.pc-masked-link:hover { opacity: 0.85; }
+
     .pc-banner-preview {
       width: 100%;
       min-height: auto;
@@ -750,7 +751,6 @@
       margin-left: 6px;
       flex-shrink: 0;
     }
-    /* Collapsible / Accordion Block Styles */
     details.pc-collapsible {
       width: 100%;
     }
@@ -795,14 +795,7 @@
       font-size: 12px;
       outline: none;
     }
-    mark.pc-highlight {
-      background: #fde047;
-      color: #0f172a;
-      border-radius: 2px;
-      padding: 0 2px;
-    }
 
-    /* Inspector Collapsible Section & Menu Link Editor */
     .insp-section {
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -848,7 +841,6 @@
     }
     .font-custom-row .form-input { flex: 1; min-width: 0; }
 
-    /* Block Wrapper & Minimal Floating Action Toolbar */
     .block-wrapper {
       position: relative;
       border-radius: 8px;
@@ -907,12 +899,10 @@
     .block-actions button.del-btn:hover { background: #e11d48; color: #fff; }
     .block-actions button:disabled { opacity: 0.3; pointer-events: none; }
 
-    /* Hide mobile "Edit" shortcut on desktop where right sidebar is already visible */
     @media (min-width: 900px) {
       .block-actions button.edit-btn { display: none; }
     }
 
-    /* Preview mode strips all editor chrome */
     #canvasFrame.canvas-preview .block-wrapper:hover,
     #canvasFrame.canvas-preview .block-wrapper.selected {
       outline: none !important;
@@ -944,7 +934,10 @@
        ============================================================ */
     .form-group { margin-bottom: 13px; }
     .form-label {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
@@ -1278,7 +1271,6 @@
       grid-template-columns: 1fr 1fr auto auto;
     }
 
-    /* Folder Bar & Chips inside Main Menu */
     .mm-folder-bar {
       display: flex;
       align-items: center;
@@ -1416,10 +1408,8 @@
     <!-- ==================== WORKSPACE ==================== -->
     <div class="workspace">
 
-      <!-- Mobile Drawer Backdrop -->
       <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
-      <!-- LEFT SIDEBAR / MOBILE "ADD BLOCKS" SHEET -->
       <aside id="blocksDrawer" class="drawer-panel sidebar-left" aria-label="Building Blocks">
         <div class="drawer-handle"></div>
         <div class="panel-header">
@@ -1440,9 +1430,7 @@
         </div>
       </aside>
 
-      <!-- CENTER: LITERAL LIVE WEBPAGE CANVAS (Always default view) -->
       <main class="canvas-area">
-        <!-- Compact PC / Tablet / Mobile Preview Bar -->
         <div class="viewport-bar">
           <div class="vp-group" role="group" aria-label="Device preview">
             <button data-vp="desktop" class="vp-btn active" title="PC Desktop Preview (1024px)">
@@ -1464,7 +1452,6 @@
           </button>
         </div>
 
-        <!-- Scrollable Webpage Canvas -->
         <div class="canvas-scroll">
           <div class="canvas-frame-wrap">
             <div id="canvasFrame">
@@ -1494,7 +1481,6 @@
         </div>
       </main>
 
-      <!-- RIGHT SIDEBAR / MOBILE "EDIT / PAGE" SHEET (STRICTLY ONE) -->
       <aside id="inspectorDrawer" class="drawer-panel sidebar-right" aria-label="Editor Inspector">
         <div class="drawer-handle"></div>
         <div class="inspector-tabs">
@@ -1642,10 +1628,6 @@
   </div>
 
   <script>
-    /*************************************************************************
-     * PageCraft — Zero-Dependency Single-File No-Code HTML Page Maker
-     * Canvas-First Mobile Drawers + Desktop 3-Column Studio
-     *************************************************************************/
     document.addEventListener('DOMContentLoaded', function () {
       'use strict';
 
@@ -1690,7 +1672,93 @@
         { label: 'Permanent Marker (Google)', value: '"Permanent Marker", cursive', google: 'Permanent Marker' }
       ];
 
-      // Google Font dynamic loader for editor <head>
+      function normalizeCssColor(val, fallback) {
+        if (typeof val !== 'string') return fallback || 'transparent';
+        const trimmed = val.trim();
+        if (!trimmed) return fallback || 'transparent';
+        if (trimmed.toLowerCase() === 'transparent') return 'transparent';
+        if (/^(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)|hsla?\([^)]+\)|[a-zA-Z]+)$/.test(trimmed)) {
+          return trimmed;
+        }
+        return fallback || 'transparent';
+      }
+
+      function isSafeUrl(url) {
+        if (typeof url !== 'string') return false;
+        const u = url.trim();
+        if (!u) return false;
+        if (/^(https?:|mailto:|tel:|\/|\.{1,2}\/|#)/i.test(u)) return true;
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u)) return true;
+        return false;
+      }
+
+      function serializeInlineNodeToMarkdown(node) {
+        if (!node) return '';
+        if (node.nodeType === 3) return node.nodeValue || '';
+        if (node.nodeType !== 1) return '';
+        const tag = node.tagName.toLowerCase();
+        if (tag === 'br') return '\n';
+        if (tag === 'a') {
+          const href = node.getAttribute('href') || '';
+          const label = Array.from(node.childNodes).map(serializeInlineNodeToMarkdown).join('').trim() || href;
+          return isSafeUrl(href) ? `[${label}](${href})` : label;
+        }
+        return Array.from(node.childNodes).map(serializeInlineNodeToMarkdown).join('');
+      }
+
+      function serializeElementToMarkdown(el) {
+        if (!el) return '';
+        return Array.from(el.childNodes).map(serializeInlineNodeToMarkdown).join('');
+      }
+
+      function renderFormattedText(raw, isExport) {
+        const str = String(raw ?? '');
+        const linkRegex = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+        let out = '';
+        let lastIndex = 0;
+        let match;
+        while ((match = linkRegex.exec(str)) !== null) {
+          out += escapeHtml(str.slice(lastIndex, match.index));
+          const label = match[1];
+          const url = match[2];
+          if (isSafeUrl(url)) {
+            const safeHref = escapeHtml(url);
+            const isExternal = /^https?:/i.test(url);
+            const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const guardAttr = isExport ? '' : ' onclick="return false;"';
+            out += `<a href="${safeHref}" class="pc-masked-link"${targetAttr}${guardAttr}>${escapeHtml(label)}</a>`;
+          } else {
+            out += escapeHtml(match[0]);
+          }
+          lastIndex = linkRegex.lastIndex;
+        }
+        out += escapeHtml(str.slice(lastIndex));
+        return out;
+      }
+
+      function insertMaskedLinkIntoInput(inputEl, onDone) {
+        if (!inputEl) return;
+        const start = inputEl.selectionStart ?? inputEl.value.length;
+        const end = inputEl.selectionEnd ?? inputEl.value.length;
+        const selected = inputEl.value.slice(start, end);
+        const label = window.prompt('Link text to display:', selected || 'Click here');
+        if (label === null) return;
+        const url = window.prompt('Destination URL (https://..., /page, or #section):', 'https://example.com');
+        if (url === null) return;
+        const cleanUrl = url.trim();
+        if (!isSafeUrl(cleanUrl)) {
+          showToast('Unsafe or invalid URL skipped');
+          return;
+        }
+        const snippet = `[${(label || 'Link').trim()}](${cleanUrl})`;
+        const nextVal = inputEl.value.slice(0, start) + snippet + inputEl.value.slice(end);
+        inputEl.value = nextVal;
+        inputEl.focus();
+        const cursorPos = start + snippet.length;
+        try { inputEl.setSelectionRange(cursorPos, cursorPos); } catch (e) {}
+        if (typeof onDone === 'function') onDone(nextVal);
+      }
+
       const loadedGoogleFonts = new Set();
       function extractGoogleFontName(fontCssValue) {
         if (!fontCssValue) return '';
@@ -1810,7 +1878,6 @@
         const active = rawState.pages.find(p => p.id === rawState.activePageId);
         rawState.blocks = active.blocks;
 
-        // Upgrade legacy navbar links so first link maps to Home if no pageId links exist yet
         const links = rawState.page.navbar.links;
         if (Array.isArray(links) && links.length) {
           links.forEach(l => {
@@ -1926,12 +1993,11 @@
         }
       };
 
-      // App State
       let state = ensureMultiPageState(loadFromStorage() || JSON.parse(JSON.stringify(TEMPLATES.landing)));
       let selectedBlockId = state.blocks[0]?.id || null;
       let activeTab = 'block';
       let previewMode = false;
-      let openDrawer = null; // null | 'blocks' | 'inspector'
+      let openDrawer = null;
       let dragSourceType = null;
       let dragBlockId = null;
 
@@ -1950,7 +2016,6 @@
         navCanvasBtn.classList.toggle('active', openDrawer === null);
       }
 
-      // DOM Elements
       const blocksDrawer = document.getElementById('blocksDrawer');
       const inspectorDrawer = document.getElementById('inspectorDrawer');
       const drawerBackdrop = document.getElementById('drawerBackdrop');
@@ -2020,7 +2085,7 @@
       let projects = [];
       let folders = [];
       let activeProjectId = null;
-      let activeFolderFilter = 'all'; // 'all' | 'unfiled' | folderId
+      let activeFolderFilter = 'all';
 
       function loadProjectsLibrary() {
         try {
@@ -2037,7 +2102,6 @@
         } catch (e) {
           folders = [];
         }
-        // Safe migration: ensure every project has folderId (default null)
         projects.forEach(p => {
           if (typeof p.folderId === 'undefined') p.folderId = null;
           if (p.folderId && !folders.some(f => f.id === p.folderId)) p.folderId = null;
@@ -2048,7 +2112,6 @@
           activeProjectId = null;
         }
 
-        // Auto-migrate legacy single-project storage if library is empty
         if (!projects.length) {
           const legacy = loadFromStorage() || JSON.parse(JSON.stringify(TEMPLATES.landing));
           const migrated = ensureMultiPageState(legacy);
@@ -2382,7 +2445,6 @@
         });
       }
 
-      // Preload any custom Google Fonts already stored in state
       function hydrateFontsFromState() {
         ensureAllUsedFontsLoaded();
       }
@@ -2398,7 +2460,6 @@
         if (window.innerWidth >= 900 && openDrawer !== null) setDrawer(null);
       });
 
-      // Render Palette
       function renderPalette() {
         blockPaletteEl.innerHTML = BLOCK_CATALOG.map(item => `
           <button type="button" class="palette-item" draggable="true" data-type="${item.type}">
@@ -2419,7 +2480,6 @@
             updateTabs();
             renderAll();
             saveToStorage();
-            // Auto-close drawer on mobile so user sees the new block immediately on the webpage
             setDrawer(null);
             showToast('Added ' + btn.dataset.type);
           });
@@ -2431,55 +2491,54 @@
         });
       }
 
-      // Render individual block HTML (shared by canvas and export)
       function renderBlockHTML(b, isExport) {
         const font = b.fontFamily || state.page.fontFamily || FONT_OPTIONS[0].value;
         const align = b.align || 'left';
         const pad = b.padding ?? 8;
         const rad = b.radius ?? 0;
-        const bg = b.bgColor || 'transparent';
-        const color = b.color || '#0f172a';
+        const bg = normalizeCssColor(b.bgColor, 'transparent');
+        const color = normalizeCssColor(b.color, '#0f172a');
         const fs = b.fontSize || 16;
 
         switch (b.type) {
           case 'heading': {
             const tag = ['h1', 'h2', 'h3'].includes(b.tag) ? b.tag : 'h1';
             const weight = tag === 'h1' ? 800 : tag === 'h2' ? 700 : 600;
-            return `<${tag} style="margin:0; font-family:${font}; font-size:${fs}px; font-weight:${weight}; line-height:1.2; color:${color}; background:${bg}; text-align:${align}; padding:${pad}px; border-radius:${rad}px;">${escapeHtml(b.text)}</${tag}>`;
+            return `<${tag} style="margin:0; font-family:${font}; font-size:${fs}px; font-weight:${weight}; line-height:1.2; color:${color} !important; background:${bg} !important; text-align:${align}; padding:${pad}px; border-radius:${rad}px;">${renderFormattedText(b.text, isExport)}</${tag}>`;
           }
           case 'paragraph':
-            return `<p style="margin:0; font-family:${font}; font-size:${fs}px; line-height:1.65; color:${color}; background:${bg}; text-align:${align}; padding:${pad}px; border-radius:${rad}px; white-space:pre-line;">${escapeHtml(b.text)}</p>`;
+            return `<p style="margin:0; font-family:${font}; font-size:${fs}px; line-height:1.65; color:${color} !important; background:${bg} !important; text-align:${align}; padding:${pad}px; border-radius:${rad}px; white-space:pre-line;">${renderFormattedText(b.text, isExport)}</p>`;
           case 'button': {
-            const href = escapeHtml(b.url || '#');
+            const href = escapeHtml(isSafeUrl(b.url) ? (b.url || '#') : '#');
             const target = b.newTab ? ' target="_blank" rel="noopener noreferrer"' : '';
             const prevent = isExport ? '' : ' onclick="return false;"';
-            return `<div style="text-align:${align}; padding:4px 0;"><a href="${href}"${target}${prevent} style="display:inline-block; font-family:${font}; font-size:${fs}px; font-weight:600; color:${color}; background:${bg}; padding:${pad}px ${Math.max(pad * 1.8, 22)}px; border-radius:${rad}px; text-decoration:none;">${escapeHtml(b.text)}</a></div>`;
+            return `<div style="text-align:${align}; padding:4px 0;"><a href="${href}"${target}${prevent} style="display:inline-block; font-family:${font}; font-size:${fs}px; font-weight:600; color:${color} !important; background:${bg} !important; padding:${pad}px ${Math.max(pad * 1.8, 22)}px; border-radius:${rad}px; text-decoration:none;">${escapeHtml(b.text)}</a></div>`;
           }
           case 'image':
-            return `<div style="text-align:${align}; background:${bg}; padding:${pad}px;"><img src="${escapeHtml(b.src)}" alt="${escapeHtml(b.alt || '')}" style="display:inline-block; max-width:100%; width:${b.widthPercent ?? 100}%; height:auto; border-radius:${rad}px;" onerror="this.src='https://placehold.co/800x400/fee2e2/b91c1c?text=Image+Not+Found'" /></div>`;
+            return `<div style="text-align:${align}; background:${bg} !important; padding:${pad}px;"><img src="${escapeHtml(isSafeUrl(b.src) ? b.src : '')}" alt="${escapeHtml(b.alt || '')}" style="display:inline-block; max-width:100%; width:${b.widthPercent ?? 100}%; height:auto; border-radius:${rad}px;" onerror="this.src='https://placehold.co/800x400/fee2e2/b91c1c?text=Image+Not+Found'" /></div>`;
           case 'card':
-            return `<section style="font-family:${font}; background:${bg}; color:${color}; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border:1px solid ${b.borderColor || '#e2e8f0'};"><h3 style="margin:0 0 6px 0; font-size:${fs + 4}px; font-weight:700;">${escapeHtml(b.title)}</h3><p style="margin:0; font-size:${fs}px; line-height:1.6; opacity:0.88; white-space:pre-line;">${escapeHtml(b.text)}</p></section>`;
+            return `<section style="font-family:${font}; background:${bg} !important; color:${color} !important; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border:1px solid ${normalizeCssColor(b.borderColor, '#e2e8f0')};"><h3 style="margin:0 0 6px 0; font-size:${fs + 4}px; font-weight:700; color:inherit;">${renderFormattedText(b.title, isExport)}</h3><p style="margin:0; font-size:${fs}px; line-height:1.6; opacity:0.88; white-space:pre-line; color:inherit;">${renderFormattedText(b.text, isExport)}</p></section>`;
           case 'columns':
-            return `<div class="pc-cols" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:${b.gap ?? 14}px; font-family:${font};"><div style="background:${bg}; color:${color}; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border:1px solid #e2e8f0;"><h4 style="margin:0 0 6px 0; font-size:${fs + 2}px; font-weight:700;">${escapeHtml(b.leftTitle)}</h4><p style="margin:0; font-size:${fs}px; line-height:1.55; opacity:0.88;">${escapeHtml(b.leftText)}</p></div><div style="background:${bg}; color:${color}; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border:1px solid #e2e8f0;"><h4 style="margin:0 0 6px 0; font-size:${fs + 2}px; font-weight:700;">${escapeHtml(b.rightTitle)}</h4><p style="margin:0; font-size:${fs}px; line-height:1.55; opacity:0.88;">${escapeHtml(b.rightText)}</p></div></div>`;
+            return `<div class="pc-cols" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:${b.gap ?? 14}px; font-family:${font};"><div style="background:${bg} !important; color:${color} !important; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border:1px solid #e2e8f0;"><h4 style="margin:0 0 6px 0; font-size:${fs + 2}px; font-weight:700; color:inherit;">${renderFormattedText(b.leftTitle, isExport)}</h4><p style="margin:0; font-size:${fs}px; line-height:1.55; opacity:0.88; color:inherit;">${renderFormattedText(b.leftText, isExport)}</p></div><div style="background:${bg} !important; color:${color} !important; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border:1px solid #e2e8f0;"><h4 style="margin:0 0 6px 0; font-size:${fs + 2}px; font-weight:700; color:inherit;">${renderFormattedText(b.rightTitle, isExport)}</h4><p style="margin:0; font-size:${fs}px; line-height:1.55; opacity:0.88; color:inherit;">${renderFormattedText(b.rightText, isExport)}</p></div></div>`;
           case 'quote':
-            return `<blockquote style="margin:0; font-family:${font}; font-size:${fs}px; font-style:italic; line-height:1.6; color:${color}; background:${bg}; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border-left:4px solid ${b.accentColor || '#4f46e5'};">“${escapeHtml(b.text)}”${b.author ? `<footer style="margin-top:8px; font-size:${Math.max(12, fs - 4)}px; font-style:normal; font-weight:600; opacity:0.75;">— ${escapeHtml(b.author)}</footer>` : ''}</blockquote>`;
+            return `<blockquote style="margin:0; font-family:${font}; font-size:${fs}px; font-style:italic; line-height:1.6; color:${color} !important; background:${bg} !important; text-align:${align}; padding:${pad}px; border-radius:${rad}px; border-left:4px solid ${normalizeCssColor(b.accentColor, '#4f46e5')};">“${renderFormattedText(b.text, isExport)}”${b.author ? `<footer style="margin-top:8px; font-size:${Math.max(12, fs - 4)}px; font-style:normal; font-weight:600; opacity:0.75; color:inherit;">— ${renderFormattedText(b.author, isExport)}</footer>` : ''}</blockquote>`;
           case 'list': {
             const tag = b.ordered ? 'ol' : 'ul';
             const items = (b.items || '').split('\n').map(i => i.trim()).filter(Boolean);
-            return `<${tag} style="margin:0; padding:${pad}px ${pad}px ${pad}px ${pad + 22}px; font-family:${font}; font-size:${fs}px; line-height:1.7; color:${color}; background:${bg}; text-align:${align}; border-radius:${rad}px;">${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</${tag}>`;
+            return `<${tag} style="margin:0; padding:${pad}px ${pad}px ${pad}px ${pad + 22}px; font-family:${font}; font-size:${fs}px; line-height:1.7; color:${color} !important; background:${bg} !important; text-align:${align}; border-radius:${rad}px;">${items.map(i => `<li>${renderFormattedText(i, isExport)}</li>`).join('')}</${tag}>`;
           }
           case 'collapsible': {
             const hSize = b.headerFontSize || 22;
             const bSize = b.bodyFontSize || 15;
-            const hColor = b.headerColor || '#0f172a';
-            const bColor = b.bodyColor || '#1e293b';
-            const dColor = b.dividerColor || '#334155';
-            const cColor = b.chevronColor || '#475569';
+            const hColor = normalizeCssColor(b.headerColor, '#0f172a');
+            const bColor = normalizeCssColor(b.bodyColor, '#1e293b');
+            const dColor = normalizeCssColor(b.dividerColor, '#334155');
+            const cColor = normalizeCssColor(b.chevronColor, '#475569');
             const openAttr = b.defaultOpen ? ' open' : '';
-            return `<details data-maker-block="collapsible" class="pc-collapsible"${openAttr} style="font-family:${font}; background:${bg}; padding:${pad}px; border-radius:${rad}px; text-align:${align};"><summary class="pc-collapsible-summary" style="color:${hColor}; font-size:${hSize}px; font-weight:700; border-bottom:1.5px solid ${dColor};"><span class="pc-collapsible-title">${escapeHtml(b.title || 'Appearance')}</span><span class="pc-collapsible-chevron" style="color:${cColor};" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pc-collapsible-body" style="color:${bColor}; font-size:${bSize}px; line-height:1.65; padding-top:12px; white-space:pre-line;">${escapeHtml(b.text || '')}</div></details>`;
+            return `<details data-maker-block="collapsible" class="pc-collapsible"${openAttr} style="font-family:${font}; background:${bg} !important; padding:${pad}px; border-radius:${rad}px; text-align:${align};"><summary class="pc-collapsible-summary" style="color:${hColor} !important; font-size:${hSize}px; font-weight:700; border-bottom:1.5px solid ${dColor};"><span class="pc-collapsible-title">${escapeHtml(b.title || 'Appearance')}</span><span class="pc-collapsible-chevron" style="color:${cColor};" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="pc-collapsible-body" style="color:${bColor} !important; font-size:${bSize}px; line-height:1.65; padding-top:12px; white-space:pre-line;">${renderFormattedText(b.text || '', isExport)}</div></details>`;
           }
           case 'divider':
-            return `<div style="padding:${pad}px 0;"><hr style="border:none; border-top:${b.thickness || 1}px solid ${b.color || '#cbd5e1'}; margin:0;" /></div>`;
+            return `<div style="padding:${pad}px 0;"><hr style="border:none; border-top:${b.thickness || 1}px solid ${normalizeCssColor(b.color, '#cbd5e1')}; margin:0;" /></div>`;
           case 'spacer':
             return `<div style="height:${b.height || 28}px;"></div>`;
           default:
@@ -2487,22 +2546,21 @@
         }
       }
 
-      // Render Canvas
       function renderBannerHTML(isExport) {
         const bn = state.page.banner || defaultBanner();
         if (!bn.enabled) return '';
         const textHtml = escapeHtml(bn.text || 'Announcement');
-        const inner = bn.url
+        const inner = (bn.url && isSafeUrl(bn.url))
           ? `<a href="${escapeHtml(bn.url)}"${isExport ? '' : ' onclick="return false;"'} style="color:inherit; text-decoration:underline; overflow-wrap:anywhere;">${textHtml}</a>`
           : textHtml;
-        return `<div data-maker-role="announcement" class="pc-announcement-preview pc-banner-preview" style="background:${escapeHtml(bn.bgColor || '#ff0000')}; color:${escapeHtml(bn.textColor || '#000000')}; font-size:${bn.fontSize || 13}px; white-space:normal; overflow:visible; max-height:none; text-overflow:clip; overflow-wrap:anywhere; word-break:break-word; padding:12px 16px; line-height:1.45;">${inner}</div>`;
+        return `<div data-maker-role="announcement" class="pc-announcement-preview pc-banner-preview" style="background:${escapeHtml(normalizeCssColor(bn.bgColor, '#ff0000'))} !important; color:${escapeHtml(normalizeCssColor(bn.textColor, '#000000'))} !important; font-size:${bn.fontSize || 13}px; white-space:normal; overflow:visible; max-height:none; text-overflow:clip; overflow-wrap:anywhere; word-break:break-word; padding:12px 16px; line-height:1.45;">${inner}</div>`;
       }
 
       function renderNavbarHTML(isExport) {
         const nv = state.page.navbar || defaultNavbar();
         if (!nv.enabled) return '';
-        const bg = escapeHtml(nv.bgColor || '#b9a4d6');
-        const color = escapeHtml(nv.textColor || '#1e1b4b');
+        const bg = escapeHtml(normalizeCssColor(nv.bgColor, '#b9a4d6'));
+        const color = escapeHtml(normalizeCssColor(nv.textColor, '#1e1b4b'));
         const titleText = (nv.title || '').trim();
         const hasLogo = Boolean((nv.logoUrl || '').trim());
         const useBannerMode = Boolean(nv.fullBannerMode && hasLogo);
@@ -2529,8 +2587,9 @@
           .filter(l => l && (l.label || l.url || l.pageId))
           .map(l => {
             if (l.type === 'file') {
-              const href = escapeHtml(l.url || 'page.html');
-              const label = escapeHtml(l.label || href);
+              const rawHref = l.url || 'page.html';
+              const href = escapeHtml(isSafeUrl(rawHref) ? rawHref : '#');
+              const label = escapeHtml(l.label || rawHref);
               return `<a href="${href}" data-maker-link-type="file"${isExport ? '' : ` data-maker-file-href="${href}"`} style="padding:7px 10px;border-radius:6px;text-decoration:none;color:inherit;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;"><span>${label}</span>${isExport ? '' : '<span style="font-size:9px;opacity:0.7;text-transform:uppercase;">File</span>'}</a>`;
             }
             if (l.type === 'page' || l.pageId) {
@@ -2541,7 +2600,8 @@
               const label = escapeHtml(l.label || (targetPage ? targetPage.name : 'Page'));
               return `<a href="#${escapeHtml(slug)}" data-maker-nav-page="${escapeHtml(pid)}" class="${isCurrent ? 'active-page-link' : ''}" style="padding:7px 10px;border-radius:6px;text-decoration:none;color:inherit;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;"><span>${label}</span>${isCurrent ? '<span style="font-size:10px;opacity:0.7;">Active</span>' : ''}</a>`;
             }
-            return `<a href="${escapeHtml(l.url || '#')}" target="_blank" rel="noopener noreferrer"${isExport ? '' : ' onclick="return false;"'} style="padding:7px 10px;border-radius:6px;text-decoration:none;color:inherit;font-size:13px;font-weight:600;">${escapeHtml(l.label || l.url)}</a>`;
+            const safeExt = escapeHtml(isSafeUrl(l.url) ? (l.url || '#') : '#');
+            return `<a href="${safeExt}" target="_blank" rel="noopener noreferrer"${isExport ? '' : ' onclick="return false;"'} style="padding:7px 10px;border-radius:6px;text-decoration:none;color:inherit;font-size:13px;font-weight:600;">${escapeHtml(l.label || l.url)}</a>`;
           })
           .join('');
 
@@ -2561,7 +2621,7 @@
     ${searchBtnHtml}
   </div>`;
 
-        return `<header data-maker-role="navbar" style="background:${bg}; color:${color}; width:100%;">
+        return `<header data-maker-role="navbar" style="background:${bg} !important; color:${color} !important; width:100%;">
   ${barContent}
   ${nv.showMenu ? `<nav class="pc-nav-menu-drawer" data-nav-drawer="menu" style="padding:8px 14px 12px;border-bottom:1px solid rgba(0,0,0,0.1);">${linksHtml || '<span style="font-size:12px;opacity:0.7;">No links yet</span>'}</nav>` : ''}
   ${nv.showSearch ? `<div class="pc-nav-search-bar" data-nav-drawer="search" style="padding:8px 14px;border-bottom:1px solid rgba(0,0,0,0.1);gap:6px;align-items:center;"><input type="search" data-nav-search-input placeholder="Search this page..." style="flex:1;padding:6px 10px;border-radius:6px;border:1px solid rgba(0,0,0,0.22);background:rgba(255,255,255,0.9);color:#0f172a;font-size:12px;outline:none;" /></div>` : ''}
@@ -2627,7 +2687,7 @@
         const activePg = getActivePage();
         ensurePageChromeDefaults(state.page);
         ensureAllUsedFontsLoaded();
-        pageSurfaceEl.style.backgroundColor = state.page.bgColor || '#ffffff';
+        pageSurfaceEl.style.setProperty('background-color', normalizeCssColor(state.page.bgColor, '#ffffff'), 'important');
         pageSurfaceEl.style.fontFamily = state.page.fontFamily || FONT_OPTIONS[0].value;
         pageBodyInnerEl.style.padding = (state.page.pagePadding ?? 28) + 'px 16px';
         canvasContentEl.style.maxWidth = (state.page.maxWidth || 860) + 'px';
@@ -2750,7 +2810,6 @@
         }
       });
 
-      // Handle floating block actions (edit, move up/down, duplicate, delete)
       function handleBlockAction(action, id, idx) {
         if (action === 'edit') {
           selectedBlockId = id;
@@ -2799,19 +2858,16 @@
         }
       }
 
-      // Sync BLOCK / PAGE tab button states
       function updateTabs() {
         tabBlockBtn.classList.toggle('active', activeTab === 'block');
         tabPageBtn.classList.toggle('active', activeTab === 'page');
       }
 
-      // Re-render both canvas and inspector
       function renderAll() {
         renderCanvas();
         renderInspector();
       }
 
-      // Helper builders for inspector controls
       function fieldText(label, prop, value, placeholder) {
         return `<div class="form-group">
           <label class="form-label">${label}</label>
@@ -2819,9 +2875,12 @@
         </div>`;
       }
 
-      function fieldTextarea(label, prop, value, rows) {
+      function fieldTextarea(label, prop, value, rows, allowLinkInsert) {
+        const linkBtn = allowLinkInsert
+          ? `<button type="button" class="btn-top" data-insert-link="${prop}" style="height:22px;padding:0 7px;font-size:10px;color:#a5b4fc;border-color:rgba(99,102,241,0.4);" title="Insert masked link [text](url)">+ Link</button>`
+          : '';
         return `<div class="form-group">
-          <label class="form-label">${label}</label>
+          <label class="form-label"><span>${label}</span>${linkBtn}</label>
           <textarea class="form-textarea" rows="${rows || 3}" data-prop="${prop}">${escapeHtml(value)}</textarea>
         </div>`;
       }
@@ -2873,7 +2932,6 @@
         </div>`;
       }
 
-      // Render Right Sidebar / Mobile Sheet Inspector
       function renderInspector() {
         ensurePageChromeDefaults(state.page);
         if (activeTab === 'page') {
@@ -3035,7 +3093,7 @@
               ${['h1', 'h2', 'h3'].map(t => `<button type="button" class="seg-btn ${b.tag === t ? 'active' : ''}" data-tag="${t}">${t.toUpperCase()}</button>`).join('')}
             </div>
           </div>`;
-          html += fieldTextarea('Text', 'text', b.text, 2);
+          html += fieldTextarea('Text', 'text', b.text, 2, true);
           html += fieldRange('Font Size', 'fontSize', b.fontSize, 16, 64, 'px');
           html += fieldColor('Text Color', 'color', b.color, false);
           html += fieldColor('Background', 'bgColor', b.bgColor, true);
@@ -3044,7 +3102,7 @@
           html += fieldRange('Padding', 'padding', b.padding ?? 8, 0, 48, 'px');
           html += fieldRange('Corner Radius', 'radius', b.radius ?? 0, 0, 32, 'px');
         } else if (b.type === 'paragraph') {
-          html += fieldTextarea('Text', 'text', b.text, 4);
+          html += fieldTextarea('Text', 'text', b.text, 4, true);
           html += fieldRange('Font Size', 'fontSize', b.fontSize, 12, 32, 'px');
           html += fieldColor('Text Color', 'color', b.color, false);
           html += fieldColor('Background', 'bgColor', b.bgColor, true);
@@ -3079,7 +3137,7 @@
           html += fieldRange('Corner Radius', 'radius', b.radius ?? 12, 0, 999, 'px');
         } else if (b.type === 'card') {
           html += fieldText('Card Title', 'title', b.title, 'Feature');
-          html += fieldTextarea('Card Text', 'text', b.text, 3);
+          html += fieldTextarea('Card Text', 'text', b.text, 3, true);
           html += fieldRange('Font Size', 'fontSize', b.fontSize, 12, 24, 'px');
           html += fieldColor('Text Color', 'color', b.color, false);
           html += fieldColor('Card Background', 'bgColor', b.bgColor, false);
@@ -3089,10 +3147,10 @@
           html += fieldRange('Corner Radius', 'radius', b.radius ?? 14, 0, 32, 'px');
         } else if (b.type === 'columns') {
           html += fieldText('Left Title', 'leftTitle', b.leftTitle, 'Column One');
-          html += fieldTextarea('Left Text', 'leftText', b.leftText, 2);
+          html += fieldTextarea('Left Text', 'leftText', b.leftText, 2, true);
           html += `<hr class="form-divider" />`;
           html += fieldText('Right Title', 'rightTitle', b.rightTitle, 'Column Two');
-          html += fieldTextarea('Right Text', 'rightText', b.rightText, 2);
+          html += fieldTextarea('Right Text', 'rightText', b.rightText, 2, true);
           html += `<hr class="form-divider" />`;
           html += fieldRange('Gap', 'gap', b.gap ?? 14, 4, 36, 'px');
           html += fieldRange('Font Size', 'fontSize', b.fontSize, 12, 22, 'px');
@@ -3102,7 +3160,7 @@
           html += fieldRange('Padding', 'padding', b.padding ?? 18, 6, 40, 'px');
           html += fieldRange('Corner Radius', 'radius', b.radius ?? 12, 0, 32, 'px');
         } else if (b.type === 'quote') {
-          html += fieldTextarea('Quote Text', 'text', b.text, 3);
+          html += fieldTextarea('Quote Text', 'text', b.text, 3, true);
           html += fieldText('Author', 'author', b.author, 'Author name');
           html += fieldRange('Font Size', 'fontSize', b.fontSize, 13, 28, 'px');
           html += fieldColor('Text Color', 'color', b.color, false);
@@ -3113,7 +3171,7 @@
           html += fieldRange('Corner Radius', 'radius', b.radius ?? 10, 0, 28, 'px');
         } else if (b.type === 'list') {
           html += `<div class="form-group"><label class="checkbox-row"><input type="checkbox" data-prop="ordered" data-type="bool" ${b.ordered ? 'checked' : ''} /> Numbered list (1, 2, 3)</label></div>`;
-          html += fieldTextarea('Items (one per line)', 'items', b.items, 4);
+          html += fieldTextarea('Items (one per line)', 'items', b.items, 4, true);
           html += fieldRange('Font Size', 'fontSize', b.fontSize, 12, 24, 'px');
           html += fieldColor('Text Color', 'color', b.color, false);
           html += fieldColor('Background', 'bgColor', b.bgColor, true);
@@ -3122,7 +3180,7 @@
           html += fieldRange('Corner Radius', 'radius', b.radius ?? 8, 0, 24, 'px');
         } else if (b.type === 'collapsible') {
           html += fieldText('Header Title', 'title', b.title, 'Appearance');
-          html += fieldTextarea('Body Content', 'text', b.text, 4);
+          html += fieldTextarea('Body Content', 'text', b.text, 4, true);
           html += `<div class="form-group"><label class="checkbox-row"><input type="checkbox" data-prop="defaultOpen" data-type="bool" ${b.defaultOpen ? 'checked' : ''} /> Expanded by default</label></div>`;
           html += fieldRange('Header Font Size', 'headerFontSize', b.headerFontSize ?? 22, 14, 48, 'px');
           html += fieldRange('Body Font Size', 'bodyFontSize', b.bodyFontSize ?? 15, 11, 32, 'px');
@@ -3190,7 +3248,6 @@
           }
         };
 
-        // Bind live input + change listeners to every [data-prop] control
         inspectorPanelEl.querySelectorAll('[data-prop]').forEach(el => {
           const handler = () => {
             const liveBlock = getLiveBlock();
@@ -3203,7 +3260,22 @@
           el.addEventListener('change', handler);
         });
 
-        // Clear color to transparent buttons
+        inspectorPanelEl.querySelectorAll('[data-insert-link]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const prop = btn.dataset.insertLink;
+            const ta = inspectorPanelEl.querySelector(`textarea[data-prop="${prop}"]`);
+            if (!ta) return;
+            insertMaskedLinkIntoInput(ta, (nextVal) => {
+              const liveBlock = getLiveBlock();
+              if (!liveBlock) return;
+              liveBlock[prop] = nextVal;
+              renderCanvas();
+              saveCurrentProject();
+              showToast('Inserted masked link');
+            });
+          });
+        });
+
         inspectorPanelEl.querySelectorAll('[data-clear-color]').forEach(btn => {
           btn.addEventListener('click', () => {
             const liveBlock = getLiveBlock();
@@ -3217,7 +3289,6 @@
           });
         });
 
-        // Heading level segmented buttons (H1/H2/H3)
         inspectorPanelEl.querySelectorAll('[data-tag]').forEach(btn => {
           btn.addEventListener('click', () => {
             const liveBlock = getLiveBlock();
@@ -3229,7 +3300,6 @@
           });
         });
 
-        // Alignment segmented buttons (left/center/right)
         inspectorPanelEl.querySelectorAll('[data-align]').forEach(btn => {
           btn.addEventListener('click', () => {
             const liveBlock = getLiveBlock();
@@ -3241,7 +3311,6 @@
           });
         });
 
-        // Custom Google Font apply button for block
         const applyFontBtn = inspectorPanelEl.querySelector('[data-apply-google-font="fontFamily"]');
         const customFontInput = inspectorPanelEl.querySelector('[data-custom-font-input="fontFamily"]');
         if (applyFontBtn && customFontInput) {
@@ -3259,7 +3328,6 @@
           });
         }
 
-        // Local image upload inside Image block inspector
         const imgFileInput = document.getElementById('inspImageFile');
         if (imgFileInput) {
           imgFileInput.addEventListener('change', (e) => {
@@ -3279,7 +3347,6 @@
           });
         }
 
-        // Delete button inside Block Inspector
         const delBtn = document.getElementById('inspDeleteBtn');
         if (delBtn) {
           delBtn.addEventListener('click', () => {
@@ -3294,19 +3361,16 @@
           });
         }
 
-        // Prominent sticky "Save Changes" button
         const saveBtn = document.getElementById('saveBlockChangesBtn');
         if (saveBtn) {
           saveBtn.addEventListener('click', () => {
             const liveBlock = getLiveBlock();
             if (!liveBlock) return;
 
-            // Explicitly flush all current inspector fields into the live block object
             inspectorPanelEl.querySelectorAll('[data-prop]').forEach(el => {
               applyFieldValue(el, liveBlock);
             });
 
-            // Also apply custom Google Font if user typed one without clicking Apply
             if (customFontInput && customFontInput.value.trim()) {
               const name = customFontInput.value.trim();
               loadGoogleFont(name);
@@ -3317,7 +3381,6 @@
             saveCurrentProject();
             showToast('Block changes saved');
 
-            // Auto-close bottom-sheet drawer on mobile so user sees updated block immediately
             if (window.innerWidth < 900) {
               setDrawer(null);
             }
@@ -3348,7 +3411,6 @@
           });
         });
 
-        // Apply custom Google Font for page
         const applyPageFontBtn = inspectorPanelEl.querySelector('[data-apply-google-font="fontFamily"]');
         const customPageFontInput = inspectorPanelEl.querySelector('[data-custom-font-input="fontFamily"]');
         if (applyPageFontBtn && customPageFontInput) {
@@ -3364,7 +3426,6 @@
           });
         }
 
-        // Announcement Banner bindings
         const bn = state.page.banner;
         const bindBn = (id, fn, evt = 'input') => {
           const el = document.getElementById(id);
@@ -3379,7 +3440,6 @@
         bindBn('bannerTextColorVal', el => { bn.textColor = el.value; if (/^#[0-9a-fA-F]{6}$/.test(el.value)) document.getElementById('bannerTextColor').value = el.value; });
         bindBn('bannerFsRange', el => { bn.fontSize = Number(el.value); document.getElementById('bannerFsVal').textContent = el.value; });
 
-        // Navigation Bar bindings
         const nv = state.page.navbar;
         const bindNv = (id, fn, evt = 'input') => {
           const el = document.getElementById(id);
@@ -3511,7 +3571,7 @@
           });
         }
       }
-      // Export 100% Pure, Clean Standalone HTML5 (zero comments or metadata)
+
       function generateExportHTML() {
         ensureMultiPageState(state);
         const p = ensurePageChromeDefaults(state.page);
@@ -3581,8 +3641,9 @@
   <title>${escapeHtml(p.title || 'My Page')}</title>
 ${fontLinks ? fontLinks + '\n' : ''}  <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 0; background: ${p.bgColor || '#ffffff'}; font-family: ${p.fontFamily || FONT_OPTIONS[0].value}; color: #0f172a; }
+    body { margin: 0; padding: 0; background: ${normalizeCssColor(p.bgColor, '#ffffff')} !important; font-family: ${p.fontFamily || FONT_OPTIONS[0].value}; color: #0f172a; }
     .pc-page-wrap { padding: ${p.pagePadding ?? 28}px 16px; }
+    a.pc-masked-link { color: #4f46e5; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; overflow-wrap: anywhere; word-break: break-word; }
     .pc-announcement-preview, .pc-banner-preview { width: 100%; min-height: auto; max-height: none; overflow: visible; white-space: normal; text-overflow: clip; text-align: center; font-weight: 700; padding: 12px 16px; line-height: 1.45; overflow-wrap: anywhere; word-break: break-word; }
     .pc-announcement-preview a, .pc-banner-preview a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
     .pc-nav-logo { max-width: 100%; width: auto; height: auto; max-height: none; object-fit: contain; display: block; }
@@ -3625,14 +3686,12 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
         showToast('Saved ' + slug + '.html');
       }
 
-      // Helper: parse first numeric px/% value from inline style string
       function parsePx(val, fallback) {
         if (!val) return fallback;
         const m = String(val).match(/(\d+(?:\.\d+)?)/);
         return m ? Math.round(Number(m[1])) : fallback;
       }
 
-      // Helper: normalize rgb(...) or hex colors to #rrggbb for <input type="color">
       function toHexColor(str, fallback) {
         if (!str) return fallback;
         const s = String(str).trim();
@@ -3651,7 +3710,6 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
         return fallback;
       }
 
-      // Pure-HTML Round-Trip Import via DOMParser (no embedded JSON needed)
       function importHtmlString(rawHtml) {
         const trimmed = (rawHtml || '').trim();
         if (!trimmed) { showToast('Paste HTML or upload a file'); return false; }
@@ -3660,16 +3718,14 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
           const doc = new DOMParser().parseFromString(trimmed, 'text/html');
           const styleText = Array.from(doc.querySelectorAll('style')).map(s => s.textContent).join('\n');
 
-          // Load any Google Fonts referenced in imported <link> tags
           doc.querySelectorAll('link[href*="fonts.googleapis.com"]').forEach(link => {
             const href = link.getAttribute('href') || '';
             const m = href.match(/family=([^:&]+)/i);
             if (m) loadGoogleFont(decodeURIComponent(m[1].replace(/\+/g, ' ')));
           });
 
-          // Reconstruct Page Settings from <title>, <style>, and inline body style
-          const bodyBgMatch = styleText.match(/body\s*\{[^}]*background(?:-color)?\s*:\s*([^;}]+)/i);
-          const bodyFontMatch = styleText.match(/body\s*\{[^}]*font-family\s*:\s*([^;}]+)/i);
+          const bodyBgMatch = styleText.match(/body\s*\{[^}]*background(?:-color)?\s*:\s*([^;}!]+)/i);
+          const bodyFontMatch = styleText.match(/body\s*\{[^}]*font-family\s*:\s*([^;}!]+)/i);
           const bodyPadMatch = styleText.match(/\.pc-page-wrap\s*\{[^}]*padding\s*:\s*(\d+)px/i) || styleText.match(/body\s*\{[^}]*padding\s*:\s*(\d+)px/i);
           const maxWidthMatch = styleText.match(/\.pc-container\s*\{[^}]*max-width\s*:\s*(\d+)px/i);
 
@@ -3683,7 +3739,6 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
             navbar: defaultNavbar()
           };
 
-          // Parse Announcement if present
           const bannerEl = doc.querySelector('[data-maker-role="announcement"]') || doc.querySelector('[data-maker-role="announcement-banner"]');
           if (bannerEl) {
             const bnLink = bannerEl.querySelector('a');
@@ -3697,7 +3752,6 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
             };
           }
 
-          // Parse Navigation Bar / Header if present
           const navEl = doc.querySelector('header[data-maker-role="navbar"]');
           if (navEl) {
             const titleEl = navEl.querySelector('.pc-nav-title') || navEl.querySelector('.pc-nav-brand span');
@@ -3741,7 +3795,7 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
                 parsed.push({
                   ...createBlock('heading'),
                   tag,
-                  text: el.textContent.trim(),
+                  text: serializeElementToMarkdown(el).trim(),
                   fontSize: parsePx(st.fontSize, tag === 'h1' ? 34 : tag === 'h2' ? 28 : 22),
                   color: toHexColor(st.color, '#0f172a'),
                   bgColor: toHexColor(st.backgroundColor || st.background, 'transparent'),
@@ -3752,10 +3806,10 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
                 });
                 return;
               }
-              if (tag === 'p' && el.textContent.trim()) {
+              if (tag === 'p' && serializeElementToMarkdown(el).trim()) {
                 parsed.push({
                   ...createBlock('paragraph'),
-                  text: el.textContent.trim(),
+                  text: serializeElementToMarkdown(el).trim(),
                   fontSize: parsePx(st.fontSize, 16),
                   color: toHexColor(st.color, '#475569'),
                   bgColor: toHexColor(st.backgroundColor || st.background, 'transparent'),
@@ -3771,8 +3825,8 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
                 const pEl = el.querySelector('p');
                 parsed.push({
                   ...createBlock('card'),
-                  title: titleEl ? titleEl.textContent.trim() : 'Card Title',
-                  text: pEl ? pEl.textContent.trim() : el.textContent.trim(),
+                  title: titleEl ? serializeElementToMarkdown(titleEl).trim() : 'Card Title',
+                  text: pEl ? serializeElementToMarkdown(pEl).trim() : serializeElementToMarkdown(el).trim(),
                   fontSize: pEl ? parsePx(pEl.style.fontSize, 15) : 15,
                   color: toHexColor(st.color, '#1e293b'),
                   bgColor: toHexColor(st.backgroundColor || st.background, '#f8fafc'),
@@ -3786,13 +3840,13 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
               }
               if (tag === 'blockquote') {
                 const footerEl = el.querySelector('footer');
-                let author = footerEl ? footerEl.textContent.replace(/^[—-]\s*/, '').trim() : '';
+                let author = footerEl ? serializeElementToMarkdown(footerEl).replace(/^[—-]\s*/, '').trim() : '';
                 const clone = el.cloneNode(true);
                 const fClone = clone.querySelector('footer');
                 if (fClone) fClone.remove();
                 parsed.push({
                   ...createBlock('quote'),
-                  text: clone.textContent.replace(/^[“”"]+|[“”"]+$/g, '').trim(),
+                  text: serializeElementToMarkdown(clone).replace(/^[“”"]+|[“”"]+$/g, '').trim(),
                   author,
                   fontSize: parsePx(st.fontSize, 17),
                   color: toHexColor(st.color, '#334155'),
@@ -3806,7 +3860,7 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
                 return;
               }
               if (tag === 'ul' || tag === 'ol') {
-                const items = Array.from(el.querySelectorAll('li')).map(li => li.textContent.trim()).filter(Boolean);
+                const items = Array.from(el.querySelectorAll('li')).map(li => serializeElementToMarkdown(li).trim()).filter(Boolean);
                 if (items.length) {
                   parsed.push({
                     ...createBlock('list'),
@@ -3831,7 +3885,7 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
                 parsed.push({
                   ...createBlock('collapsible'),
                   title: titleSpan ? titleSpan.textContent.trim() : (sumEl ? sumEl.textContent.trim() : 'Appearance'),
-                  text: bodyEl ? bodyEl.textContent.trim() : '',
+                  text: bodyEl ? serializeElementToMarkdown(bodyEl).trim() : '',
                   defaultOpen: el.hasAttribute('open'),
                   headerFontSize: sumEl ? parsePx(sumEl.style.fontSize, 22) : 22,
                   bodyFontSize: bodyEl ? parsePx(bodyEl.style.fontSize, 15) : 15,
@@ -3875,12 +3929,13 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
                   const c1 = el.children[0];
                   const c2 = el.children[1];
                   const c1p = c1.querySelector('p');
+                  const c2p = c2.querySelector('p');
                   parsed.push({
                     ...createBlock('columns'),
                     leftTitle: c1.querySelector('h1,h2,h3,h4')?.textContent?.trim() || 'Column One',
-                    leftText: c1p ? c1p.textContent.trim() : c1.textContent.trim(),
+                    leftText: c1p ? serializeElementToMarkdown(c1p).trim() : serializeElementToMarkdown(c1).trim(),
                     rightTitle: c2.querySelector('h1,h2,h3,h4')?.textContent?.trim() || 'Column Two',
-                    rightText: c2.querySelector('p')?.textContent?.trim() || c2.textContent.trim(),
+                    rightText: c2p ? serializeElementToMarkdown(c2p).trim() : serializeElementToMarkdown(c2).trim(),
                     fontSize: c1p ? parsePx(c1p.style.fontSize, 15) : 15,
                     color: toHexColor(c1.style.color, '#1e293b'),
                     bgColor: toHexColor(c1.style.backgroundColor || c1.style.background, '#f8fafc'),
@@ -3979,11 +4034,9 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
         }
       }
 
-      // Modals
       function openModal(id) { document.getElementById(id)?.classList.add('open'); }
       function closeModals() { document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open')); }
 
-      // Bindings (guarded against double-binding)
       function bindAppControls() {
         if (document.body.dataset.pagecraftBound === '1') return;
         document.body.dataset.pagecraftBound = '1';
@@ -4009,7 +4062,6 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
         tabBlockBtn?.addEventListener('click', () => { activeTab = 'block'; updateTabs(); renderInspector(); });
         tabPageBtn?.addEventListener('click', () => { activeTab = 'page'; updateTabs(); renderInspector(); });
 
-        // PC / Tablet / Mobile preview switcher
         document.querySelectorAll('.vp-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const vp = btn.dataset.vp;
@@ -4027,7 +4079,6 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
           });
         });
 
-        // Preview mode toggle
         document.getElementById('previewToggleBtn')?.addEventListener('click', (e) => {
           previewMode = !previewMode;
           const btn = e.currentTarget;
@@ -4037,7 +4088,6 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
           renderCanvas();
         });
 
-        // Templates
         document.getElementById('templateSelect')?.addEventListener('change', (e) => {
           const key = e.target.value;
           if (!key || !TEMPLATES[key]) return;
@@ -4122,7 +4172,6 @@ ${fontLinks ? fontLinks + '\n' : ''}  <style>
         });
       }
 
-      // Initialize (Canvas-first default!)
       loadProjectsLibrary();
       state = ensureMultiPageState(JSON.parse(JSON.stringify(projects.find(p => p.id === activeProjectId)?.state || state)));
       selectedBlockId = state.blocks[0]?.id || null;
