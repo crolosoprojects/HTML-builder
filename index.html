@@ -252,43 +252,30 @@
 
     .pc-banner-preview { width: 100%; text-align: center; font-weight: 700; padding: 12px 16px; line-height: 1.45; overflow-wrap: anywhere; }
     .pc-navbar-preview { width: 100%; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
-    .pc-nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .pc-nav-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; min-width: 0; max-width: 100%; }
-    .pc-nav-logo { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
-    .pc-navbar-preview.banner-mode { flex-direction: column; align-items: stretch; padding: 8px 12px; gap: 8px; }
-    .pc-navbar-preview.banner-mode .pc-nav-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .pc-navbar-preview.banner-mode .pc-nav-brand { flex: 1; justify-content: center; }
-    .pc-navbar-preview.banner-mode .pc-nav-logo { width: 100%; height: auto; object-fit: contain; }
-    .pc-nav-icon-btn { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: inherit; background: transparent; flex-shrink: 0; }
-    .pc-nav-menu-drawer { display: none; flex-direction: column; gap: 2px; padding: 8px 14px 12px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
-    .pc-nav-menu-drawer.open { display: flex; }
-    .pc-nav-menu-drawer a { padding: 7px 10px; border-radius: 6px; text-decoration: none; color: inherit; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-    .pc-nav-menu-drawer a.active-page-link { background: rgba(0, 0, 0, 0.12); font-weight: 800; }
     .pc-page-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: #e0e7ff; color: #4338ca; font-size: 10px; font-weight: 700; margin-left: 6px; flex-shrink: 0; }
     details.pc-collapsible { width: 100%; }
     details.pc-collapsible > summary.pc-collapsible-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; user-select: none; padding: 6px 0 10px 0; }
     details.pc-collapsible > summary.pc-collapsible-summary::-webkit-details-marker { display: none; }
     details.pc-collapsible > summary .pc-collapsible-chevron { flex-shrink: 0; display: inline-flex; transition: transform 0.2s ease; }
     details.pc-collapsible[open] > summary .pc-collapsible-chevron { transform: rotate(180deg); }
-    .pc-nav-search-bar { display: none; padding: 8px 14px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); gap: 6px; align-items: center; }
-    .pc-nav-search-bar.open { display: flex; }
-    .pc-nav-search-bar input { flex: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, 0.22); background: rgba(255, 255, 255, 0.9); color: #0f172a; font-size: 12px; outline: none; }
 
     /* ============================================================
-       FREEFORM LAYOUT BLOCK (3-Rail & Draggable Items)
+       FREEFORM LAYOUT BLOCK (Clean canvas + optional rails)
        ============================================================ */
     .pc-layout-block {
       position: relative;
       width: 100%;
       overflow: hidden;
+      border: 1px dashed #cbd5e1;
     }
     .pc-layout-grid-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+        linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
       background-size: 16px 16px;
       z-index: 1;
     }
@@ -312,6 +299,16 @@
       min-width: 0;
       min-height: inherit;
     }
+    .pc-layout-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #64748b;
+      pointer-events: none;
+    }
     .pc-layout-item {
       position: absolute;
       box-sizing: border-box;
@@ -324,7 +321,7 @@
       outline: 2px solid #4f46e5;
       outline-offset: -2px;
       z-index: 20 !important;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
     }
     .pc-layout-resize {
       position: absolute;
@@ -341,8 +338,12 @@
       cursor: nwse-resize;
       touch-action: none;
     }
+    #canvasFrame.canvas-preview .pc-layout-block {
+      border-color: transparent;
+    }
     #canvasFrame.canvas-preview .pc-layout-grid-overlay,
-    #canvasFrame.canvas-preview .pc-layout-resize {
+    #canvasFrame.canvas-preview .pc-layout-resize,
+    #canvasFrame.canvas-preview .pc-layout-empty {
       display: none !important;
     }
     #canvasFrame.canvas-preview .pc-layout-item {
@@ -377,18 +378,10 @@
     .insp-section { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: rgba(15, 23, 42, 0.45); margin-bottom: 12px; overflow: hidden; }
     .insp-section-head { padding: 9px 11px; background: rgba(30, 41, 59, 0.7); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #e2e8f0; display: flex; align-items: center; justify-content: space-between; }
     .insp-section-body { padding: 11px; border-top: 1px solid var(--border); }
-    .nav-link-row { display: grid; grid-template-columns: 1fr auto auto; gap: 5px; margin-bottom: 6px; align-items: center; }
-    .nav-link-row.ext-row { grid-template-columns: 1fr 1fr auto; }
-    .nav-link-row.file-row { grid-template-columns: 1fr 1fr auto auto; }
-    .nav-link-row.active-row .form-input { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35); }
-    .font-custom-row { display: flex; gap: 6px; margin-top: 6px; }
-    .font-custom-row .form-input { flex: 1; min-width: 0; }
 
     .block-wrapper { position: relative; border-radius: 8px; transition: outline-color 0.12s ease; cursor: pointer; }
     .block-wrapper:hover { outline: 2px dashed rgba(99, 102, 241, 0.7); outline-offset: -2px; }
     .block-wrapper.selected { outline: 2px solid var(--accent-hover); outline-offset: -2px; }
-    .block-wrapper.drag-over-top { border-top: 3px solid var(--accent-hover); }
-    .block-wrapper.drag-over-bottom { border-bottom: 3px solid var(--accent-hover); }
 
     .block-actions {
       position: absolute; top: -14px; right: 6px; z-index: 25; display: none;
@@ -415,20 +408,13 @@
     .form-group { margin-bottom: 13px; }
     .form-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
     .form-input, .form-select, .form-textarea { width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12px; color: var(--text-main); outline: none; }
-    .form-textarea { resize: vertical; line-height: 1.45; }
     .form-range { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .form-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
     .color-row { display: flex; align-items: center; gap: 8px; }
     .color-swatch { width: 34px; height: 32px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-elevated); padding: 2px; cursor: pointer; flex-shrink: 0; }
     .color-swatch.is-transparent { opacity: 0.45; }
-    .seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--bg-elevated); padding: 3px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); }
-    .seg-btn { padding: 6px; border-radius: 6px; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: capitalize; }
-    .seg-btn.active { background: var(--accent-hover); color: #fff; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #cbd5e1; cursor: pointer; }
     .upload-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 8px 10px; background: var(--bg-elevated); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; color: #e2e8f0; cursor: pointer; }
-
-    .inspector-save-bar { position: sticky; bottom: -12px; margin: 14px -12px -12px; padding: 10px 12px; background: var(--bg-panel); border-top: 1px solid var(--border-strong); z-index: 15; }
-    .btn-save-block { width: 100%; height: 38px; border-radius: var(--radius-sm); background: var(--emerald); color: #052e16; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
     .modal-overlay.open { display: flex; }
@@ -460,17 +446,7 @@
     .mm-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .mm-card-name { font-size: 15px; font-weight: 700; margin: 0; }
     .mm-badge { font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: var(--accent-soft); color: #a5b4fc; }
-    .mm-badge.file { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    .mm-badge.current { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .mm-meta { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
     .mm-card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-    .mm-folder-bar { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 14px; }
-    .mm-folder-chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: var(--bg-panel); border: 1px solid var(--border-strong); color: var(--text-muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
-    .mm-folder-chip.active { background: var(--accent-hover); border-color: var(--accent); color: #fff; }
-    .mm-folder-chip .chip-count { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.35); }
-    .mm-folder-actions-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border-strong); font-size: 12px; }
-    .mm-card-folder-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); }
-    .mm-card-folder-row select { flex: 1; background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 6px; padding: 4px 8px; font-size: 11px; color: var(--text-main); }
   </style>
 </head>
 <body>
@@ -575,7 +551,7 @@
             </div>
           </div>
           <div class="canvas-hint">
-            Tap any block on the webpage to select, move, or edit it. Drag items inside a <strong>Layout</strong> block anywhere on desktop or mobile.
+            Tap any block to edit it. Inside a <strong>Layout</strong> block, drag or resize items anywhere on desktop or mobile.
           </div>
         </div>
       </main>
@@ -654,20 +630,15 @@
         <div><div class="brand-title">PageCraft Projects</div><div class="brand-sub">Saved locally</div></div>
       </div>
       <div class="mm-header-actions">
-        <button type="button" id="mmLoadHtmlBtn" class="btn-top">Load .html</button>
-        <button type="button" id="mmNewFolderBtn" class="btn-top">New Folder</button>
-        <button type="button" id="mmNewProjectBtn" class="btn-top primary">New Project</button>
         <button type="button" id="mmCloseBtn" class="btn-top">Back to Editor</button>
       </div>
     </div>
     <div class="mm-body">
       <div class="mm-container">
         <div class="mm-hero">
-          <div><h2 class="mm-title">Saved Projects</h2><p class="mm-subtitle">Open, organize, or import a .html file.</p></div>
+          <div><h2 class="mm-title">Saved Projects</h2><p class="mm-subtitle">Open a saved project.</p></div>
           <span id="mmProjectCount" class="mm-badge">0 projects</span>
         </div>
-        <div id="mmFolderBar" class="mm-folder-bar"></div>
-        <div id="mmActiveFolderActions"></div>
         <div id="mmProjectsGrid" class="mm-grid"></div>
       </div>
     </div>
@@ -679,7 +650,6 @@
 
       const STORAGE_KEY = 'pagecraft_html_maker_v2';
       const PROJECTS_KEY = 'pagecraft_saved_projects_v1';
-      const FOLDERS_KEY = 'pagecraft_project_folders_v1';
       const ACTIVE_PROJECT_KEY = 'pagecraft_active_project_id_v1';
 
       const InspectorStyleControls = (() => {
@@ -730,7 +700,7 @@
       })();
 
       const BLOCK_CATALOG = [
-        { type: 'layout', label: 'Layout', desc: 'Rails + freeform drag', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="6" height="16" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>' },
+        { type: 'layout', label: 'Layout', desc: 'Custom freeform box', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>' },
         { type: 'heading', label: 'Heading', desc: 'Title H1/H2/H3', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4v16M18 4v16M6 12h12"/></svg>' },
         { type: 'paragraph', label: 'Paragraph', desc: 'Body text block', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' },
         { type: 'button', label: 'Button', desc: 'Link / CTA', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M8 12h8"/></svg>' },
@@ -745,14 +715,10 @@
       ];
 
       const FONT_OPTIONS = [
-        { label: 'System Sans (Clean)', value: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', google: false },
-        { label: 'Arial / Helvetica', value: 'Helvetica, Arial, sans-serif', google: false },
-        { label: 'Georgia (Serif)', value: 'Georgia, "Times New Roman", serif', google: false },
-        { label: 'Monospace (Code)', value: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', google: false },
-        { label: 'Inter (Google)', value: '"Inter", sans-serif', google: 'Inter' },
-        { label: 'Press Start 2P (Pixel)', value: '"Press Start 2P", monospace', google: 'Press Start 2P' },
-        { label: 'VT323 (Retro Pixel)', value: '"VT323", monospace', google: 'VT323' },
-        { label: 'Silkscreen (Pixel)', value: '"Silkscreen", monospace', google: 'Silkscreen' }
+        { label: 'System Sans (Clean)', value: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' },
+        { label: 'Arial / Helvetica', value: 'Helvetica, Arial, sans-serif' },
+        { label: 'Georgia (Serif)', value: 'Georgia, "Times New Roman", serif' },
+        { label: 'Monospace (Code)', value: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' }
       ];
 
       function normalizeCssColor(val, fallback) {
@@ -771,6 +737,10 @@
         if (/^(https?:|mailto:|tel:|\/|\.{1,2}\/|#)/i.test(u)) return true;
         if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u)) return true;
         return false;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
       function renderFormattedText(raw, isExport) {
@@ -797,60 +767,17 @@
         return out;
       }
 
-      const loadedGoogleFonts = new Set();
-      function extractGoogleFontName(fontCssValue) {
-        if (!fontCssValue) return '';
-        const preset = FONT_OPTIONS.find(f => f.value === fontCssValue);
-        if (preset) return preset.google || '';
-        const m = String(fontCssValue).match(/^["']?([^"',]+)["']?/);
-        if (!m) return '';
-        const name = m[1].trim();
-        const lower = name.toLowerCase();
-        if (['system-ui', '-apple-system', 'helvetica', 'arial', 'georgia', 'ui-monospace', 'sans-serif', 'serif', 'monospace', 'inherit'].includes(lower)) return '';
-        return name;
-      }
-
-      function buildGoogleFontUrl(fontName) {
-        return 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(fontName).replace(/%20/g, '+') + ':wght@400;600;700&display=swap';
-      }
-
-      function loadGoogleFont(fontName) {
-        const clean = (fontName || '').trim();
-        if (!clean || loadedGoogleFonts.has(clean)) return;
-        loadedGoogleFonts.add(clean);
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = buildGoogleFontUrl(clean);
-        document.head.appendChild(link);
-      }
-
-      function collectUsedGoogleFonts() {
-        const set = new Set();
-        const pf = extractGoogleFontName(state.page.fontFamily);
-        if (pf) set.add(pf);
-        state.blocks.forEach(b => {
-          const bf = extractGoogleFontName(b.fontFamily);
-          if (bf) set.add(bf);
-        });
-        return Array.from(set);
-      }
-
-      function ensureAllUsedFontsLoaded() {
-        collectUsedGoogleFonts().forEach(loadGoogleFont);
-      }
-
       function defaultBanner() {
-        return { enabled: false, text: 'Announcement: New update is out!', bgColor: '#ff0000', textColor: '#000000', fontSize: 13, url: '' };
+        return { enabled: false, text: 'Announcement: New update is out!', bgColor: '#0f172a', textColor: '#ffffff', fontSize: 13 };
       }
 
       function defaultNavbar() {
-        return { enabled: false, title: '', logoUrl: '', fullBannerMode: false, bgColor: '#b9a4d6', textColor: '#1e1b4b', showMenu: true, showSearch: true, links: [{ label: 'Home', url: '#' }] };
+        return { enabled: false, title: '', bgColor: '#f1f5f9', textColor: '#0f172a', links: [{ label: 'Home', url: '#' }] };
       }
 
       function ensurePageChromeDefaults(pageObj) {
         if (!pageObj.banner) pageObj.banner = defaultBanner();
         if (!pageObj.navbar) pageObj.navbar = defaultNavbar();
-        if (!Array.isArray(pageObj.navbar.links)) pageObj.navbar.links = [];
         return pageObj;
       }
 
@@ -866,53 +793,46 @@
         return {
           id: 'li_' + Math.random().toString(36).slice(2, 8),
           kind: kind || 'card',
-          x: x ?? 4,
-          y: y ?? 4,
-          w: w ?? 44,
+          x: x ?? 6,
+          y: y ?? 8,
+          w: w ?? 40,
           h: h ?? 32,
-          text: text ?? 'Card Title',
-          subtext: kind === 'card' ? 'By Creator' : '',
-          bgColor: kind === 'card' ? '#050505' : kind === 'button' ? '#0f172a' : 'transparent',
-          textColor: kind === 'card' ? '#ffffff' : '#0f172a',
-          borderColor: kind === 'card' ? '#1f2937' : 'transparent',
-          radius: kind === 'card' ? 16 : 8,
+          text: text ?? 'Item',
+          subtext: '',
+          bgColor: kind === 'card' ? '#ffffff' : kind === 'button' ? '#4f46e5' : 'transparent',
+          textColor: kind === 'button' ? '#ffffff' : '#0f172a',
+          borderColor: kind === 'card' ? '#cbd5e1' : 'transparent',
+          radius: kind === 'card' ? 10 : 8,
           fontSize: kind === 'card' ? 13 : 12,
           url: ''
         };
       }
 
       function applyLayoutPreset(block, preset) {
-        if (preset === 'rails') {
-          block.height = 460;
-          block.bgColor = '#ff1e1e';
-          block.leftRail = { enabled: true, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2', html: '<div style="height:42%;background:#4da6ff;"></div><div style="height:34%;background:#2e8b38;"></div><div style="height:24%;background:#6b3e26;"></div>' };
-          block.rightRail = { enabled: true, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2', html: '<div style="height:42%;background:#4da6ff;"></div><div style="height:34%;background:#2e8b38;"></div><div style="height:24%;background:#6b3e26;"></div>' };
+        if (preset === 'twocol') {
+          block.height = 320;
+          block.bgColor = '#f8fafc';
+          block.leftRail = { enabled: false, width: 140, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
+          block.rightRail = { enabled: false, width: 140, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
           block.items = [
-            { ...createLayoutItem('card', 4, 6, 44, 34, 'Spider Crab Boss Fight'), subtext: 'By abobua224' },
-            { ...createLayoutItem('card', 52, 6, 44, 34, 'Germinacidos Reupload'), subtext: 'By Isporik Pc' },
-            { ...createLayoutItem('card', 4, 45, 44, 34, 'Megapolis'), subtext: 'By Mubrattry' },
-            { ...createLayoutItem('card', 52, 45, 44, 34, 'Portal of Mana I'), subtext: 'By Uhdwill' },
-            { ...createLayoutItem('button', 36, 84, 28, 9, '<  1  >'), bgColor: '#111827', textColor: '#ffffff', radius: 6 }
+            { ...createLayoutItem('card', 4, 8, 44, 84, 'Left Box'), subtext: 'Drag or resize' },
+            { ...createLayoutItem('card', 52, 8, 44, 84, 'Right Box'), subtext: 'Drag or resize' }
           ];
         } else if (preset === 'sidebar') {
-          block.height = 380;
-          block.bgColor = '#f8fafc';
-          block.leftRail = { enabled: true, width: 120, bgColor: '#0f172a', borderColor: '#334155', html: '<div style="color:#e2e8f0;font-size:11px;font-weight:700;">Sidebar</div>' };
-          block.rightRail = { enabled: false, width: 0, bgColor: 'transparent', borderColor: 'transparent', html: '' };
+          block.height = 340;
+          block.bgColor = '#ffffff';
+          block.leftRail = { enabled: true, width: 130, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
+          block.rightRail = { enabled: false, width: 130, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
           block.items = [
-            { ...createLayoutItem('card', 6, 8, 88, 36, 'Main Feature'), subtext: 'Drag anywhere inside stage' },
-            { ...createLayoutItem('card', 6, 52, 42, 36, 'Box A'), subtext: 'Resize from corner' },
-            { ...createLayoutItem('card', 52, 52, 42, 36, 'Box B'), subtext: 'Snap grid toggle' }
+            { ...createLayoutItem('card', 5, 8, 90, 40, 'Main Area'), subtext: 'Place anywhere' },
+            { ...createLayoutItem('card', 5, 54, 90, 36, 'Secondary'), subtext: 'Resize corner' }
           ];
         } else {
           block.height = 340;
-          block.bgColor = '#eef2ff';
-          block.leftRail = { enabled: false, width: 0, bgColor: 'transparent', borderColor: 'transparent', html: '' };
-          block.rightRail = { enabled: false, width: 0, bgColor: 'transparent', borderColor: 'transparent', html: '' };
-          block.items = [
-            { ...createLayoutItem('card', 8, 12, 38, 42, 'Floating Card 1'), subtext: 'Pointer drag ready' },
-            { ...createLayoutItem('card', 52, 36, 40, 44, 'Floating Card 2'), subtext: 'Move anywhere' }
-          ];
+          block.bgColor = '#f8fafc';
+          block.leftRail = { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
+          block.rightRail = { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
+          block.items = [];
         }
       }
 
@@ -921,15 +841,14 @@
         switch (type) {
           case 'layout': {
             const blk = {
-              id, type: 'layout', height: 460, bgColor: '#ff1e1e', radius: 12, padding: 0,
+              id, type: 'layout', height: 340, bgColor: '#f8fafc', radius: 12, padding: 0,
               snapGrid: true, gridSize: 16, fontFamily: '',
-              leftRail: { enabled: true, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2', html: '' },
-              rightRail: { enabled: true, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2', html: '' },
+              leftRail: { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' },
+              rightRail: { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' },
               items: [],
               selectedItemId: null
             };
-            applyLayoutPreset(blk, 'rails');
-            blk.selectedItemId = blk.items[0]?.id || null;
+            applyLayoutPreset(blk, 'blank');
             return blk;
           }
           case 'heading':
@@ -949,7 +868,7 @@
           case 'list':
             return { id, type: 'list', ordered: false, items: 'First item\nSecond item', fontSize: 15, color: '#334155', bgColor: 'transparent', align: 'left', padding: 10, radius: 8, fontFamily: '' };
           case 'collapsible':
-            return { id, type: 'collapsible', title: 'Appearance', text: 'Collapsible details.', defaultOpen: false, headerFontSize: 22, bodyFontSize: 15, headerColor: '#0f172a', bodyColor: '#1e293b', dividerColor: '#334155', chevronColor: '#475569', bgColor: 'transparent', align: 'left', padding: 12, radius: 0, fontFamily: '' };
+            return { id, type: 'collapsible', title: 'Appearance', text: 'Collapsible details.', defaultOpen: false, headerFontSize: 22, bodyFontSize: 15, headerColor: '#0f172a', bodyColor: '#1e293b', bgColor: 'transparent', align: 'left', padding: 12, radius: 0, fontFamily: '' };
           case 'divider':
             return { id, type: 'divider', color: '#cbd5e1', thickness: 1, padding: 14 };
           case 'spacer':
@@ -963,7 +882,7 @@
         blank: { page: { title: 'Blank Page', bgColor: '#ffffff', maxWidth: 860, fontFamily: FONT_OPTIONS[0].value, pagePadding: 28 }, blocks: [] },
         linkinbio: { page: { title: 'Alex Rivera — Links', bgColor: '#f8fafc', maxWidth: 500, fontFamily: FONT_OPTIONS[0].value, pagePadding: 28 }, blocks: [{ ...createBlock('heading'), text: 'Alex Rivera', align: 'center' }, { ...createBlock('button'), text: 'Visit Portfolio', url: 'https://example.com' }] },
         portfolio: { page: { title: 'Maya Lin — Portfolio', bgColor: '#ffffff', maxWidth: 880, fontFamily: FONT_OPTIONS[0].value, pagePadding: 32 }, blocks: [{ ...createBlock('heading'), text: "Hi, I'm Maya Lin.", align: 'left' }] },
-        landing: { page: { title: 'Layout Browser Demo', bgColor: '#0b0f19', maxWidth: 920, fontFamily: FONT_OPTIONS[0].value, pagePadding: 20 }, blocks: [createBlock('layout')] }
+        landing: { page: { title: 'Custom Layout Page', bgColor: '#ffffff', maxWidth: 920, fontFamily: FONT_OPTIONS[0].value, pagePadding: 24 }, blocks: [createBlock('layout')] }
       };
 
       let state = ensureMultiPageState(loadFromStorage() || JSON.parse(JSON.stringify(TEMPLATES.landing)));
@@ -971,8 +890,6 @@
       let activeTab = 'block';
       let previewMode = false;
       let openDrawer = null;
-      let dragSourceType = null;
-      let dragBlockId = null;
 
       function ensureMultiPageState(rawState) {
         if (!rawState) return rawState;
@@ -992,16 +909,6 @@
       function getActivePage() {
         ensureMultiPageState(state);
         return state.pages.find(p => p.id === state.activePageId) || state.pages[0];
-      }
-
-      function switchActivePage(pageId) {
-        const target = state.pages.find(p => p.id === pageId);
-        if (!target) return;
-        state.activePageId = target.id;
-        state.blocks = target.blocks;
-        selectedBlockId = state.blocks[0]?.id || null;
-        renderAll();
-        saveToStorage();
       }
 
       function setDrawer(nextDrawer) {
@@ -1039,20 +946,16 @@
       const blockCountEl = document.getElementById('blockCount');
       const saveStatusEl = document.getElementById('saveStatus');
 
-      function escapeHtml(str) {
-        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
       }
 
-      let projects = [], folders = [], activeProjectId = null, activeFolderFilter = 'all';
+      let projects = [], activeProjectId = null;
 
       function loadFromStorage() {
         try {
@@ -1072,29 +975,15 @@
         } catch (e) { saveStatusEl.textContent = '● Unsaved'; }
       }
 
-      function saveCurrentProject() { saveToStorage(); }
-
       function loadProjectsLibrary() {
         try { projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]'); } catch (e) { projects = []; }
-        try { folders = JSON.parse(localStorage.getItem(FOLDERS_KEY) || '[]'); } catch (e) { folders = []; }
         try { activeProjectId = localStorage.getItem(ACTIVE_PROJECT_KEY) || null; } catch (e) { activeProjectId = null; }
-        if (!Array.isArray(projects)) projects = [];
-        if (!Array.isArray(folders)) folders = [];
-        if (!projects.length) {
+        if (!Array.isArray(projects) || !projects.length) {
           const id = 'proj_' + uid();
-          projects = [{ id, name: 'Layout Browser Demo', folderId: null, updatedAt: Date.now(), state: JSON.parse(JSON.stringify(state)) }];
+          projects = [{ id, name: 'My Project', updatedAt: Date.now(), state: JSON.parse(JSON.stringify(state)) }];
           activeProjectId = id;
-          persistProjectsLibrary();
+          try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects)); localStorage.setItem(ACTIVE_PROJECT_KEY, activeProjectId); } catch (e) {}
         }
-        if (!activeProjectId || !projects.some(p => p.id === activeProjectId)) activeProjectId = projects[0].id;
-      }
-
-      function persistProjectsLibrary() {
-        try {
-          localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-          localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders));
-          if (activeProjectId) localStorage.setItem(ACTIVE_PROJECT_KEY, activeProjectId);
-        } catch (e) {}
       }
 
       function syncCurrentProjectToLibrary() {
@@ -1102,7 +991,7 @@
         if (!proj) return;
         proj.state = JSON.parse(JSON.stringify(state));
         proj.updatedAt = Date.now();
-        persistProjectsLibrary();
+        try { localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects)); } catch (e) {}
       }
 
       function renderMainMenu() {
@@ -1133,7 +1022,7 @@
 
       function renderPalette() {
         blockPaletteEl.innerHTML = BLOCK_CATALOG.map(item => `
-          <button type="button" class="palette-item" draggable="true" data-type="${item.type}">
+          <button type="button" class="palette-item" data-type="${item.type}">
             <span class="palette-icon">${item.icon}</span>
             <span><div class="palette-label">${item.label}</div><div class="palette-desc">${item.desc}</div></span>
           </button>
@@ -1151,34 +1040,34 @@
             setDrawer(null);
             showToast('Added ' + btn.dataset.type);
           });
-          btn.addEventListener('dragstart', (e) => {
-            dragSourceType = btn.dataset.type;
-            dragBlockId = null;
-            e.dataTransfer.effectAllowed = 'copy';
-          });
         });
       }
 
       function renderLayoutBlockHTML(b, isExport) {
-        const bg = normalizeCssColor(b.bgColor, '#ff1e1e');
-        const h = b.height || 460;
+        const bg = normalizeCssColor(b.bgColor, '#f8fafc');
+        const h = b.height || 340;
         const rad = b.radius ?? 12;
         const font = b.fontFamily || state.page.fontFamily || FONT_OPTIONS[0].value;
-        const lr = b.leftRail || { enabled: false, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2', html: '' };
-        const rr = b.rightRail || { enabled: false, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2', html: '' };
+        const lr = b.leftRail || { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
+        const rr = b.rightRail || { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1', html: '' };
         const gridOverlay = (!isExport && b.snapGrid !== false) ? '<div class="pc-layout-grid-overlay"></div>' : '';
 
         const leftRailHtml = lr.enabled
-          ? `<aside class="pc-layout-rail" style="width:${lr.width || 56}px;background:${normalizeCssColor(lr.bgColor, '#4da6ff')};border:2px solid ${normalizeCssColor(lr.borderColor, '#ff9aa2')};">${lr.html || ''}</aside>`
+          ? `<aside class="pc-layout-rail" style="width:${lr.width || 120}px;background:${normalizeCssColor(lr.bgColor, '#f1f5f9')};border-right:1px solid ${normalizeCssColor(lr.borderColor, '#cbd5e1')};">${lr.html || ''}</aside>`
           : '';
         const rightRailHtml = rr.enabled
-          ? `<aside class="pc-layout-rail" style="width:${rr.width || 56}px;background:${normalizeCssColor(rr.bgColor, '#4da6ff')};border:2px solid ${normalizeCssColor(rr.borderColor, '#ff9aa2')};">${rr.html || ''}</aside>`
+          ? `<aside class="pc-layout-rail" style="width:${rr.width || 120}px;background:${normalizeCssColor(rr.bgColor, '#f1f5f9')};border-left:1px solid ${normalizeCssColor(rr.borderColor, '#cbd5e1')};">${rr.html || ''}</aside>`
           : '';
 
-        const itemsHtml = (b.items || []).map(it => {
+        const items = b.items || [];
+        const emptyHint = (!isExport && items.length === 0)
+          ? '<div class="pc-layout-empty">Empty layout box — add items in the inspector to drag anywhere</div>'
+          : '';
+
+        const itemsHtml = items.map(it => {
           const isSel = !isExport && it.id === b.selectedItemId;
           const resizeHandle = !isExport ? '<div class="pc-layout-resize" data-layout-resize="1" title="Resize">↘</div>' : '';
-          const style = `left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;background:${normalizeCssColor(it.bgColor, '#050505')};color:${normalizeCssColor(it.textColor, '#ffffff')};border:1px solid ${normalizeCssColor(it.borderColor, 'transparent')};border-radius:${it.radius ?? 12}px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:${it.fontSize || 13}px;`;
+          const style = `left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%;background:${normalizeCssColor(it.bgColor, '#ffffff')};color:${normalizeCssColor(it.textColor, '#0f172a')};border:1px solid ${normalizeCssColor(it.borderColor, 'transparent')};border-radius:${it.radius ?? 10}px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:${it.fontSize || 13}px;`;
           const inner = it.kind === 'image' && isSafeUrl(it.url)
             ? `<img src="${escapeHtml(it.url)}" alt="${escapeHtml(it.text || '')}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;" />`
             : `<div style="font-weight:700;line-height:1.25;">${escapeHtml(it.text || '')}</div>${it.subtext ? `<div style="font-size:10px;opacity:0.78;margin-top:4px;">${escapeHtml(it.subtext)}</div>` : ''}`;
@@ -1189,7 +1078,7 @@
           ${gridOverlay}
           <div class="pc-layout-rails" style="min-height:${h}px;">
             ${leftRailHtml}
-            <div class="pc-layout-stage" data-layout-stage="1" style="min-height:${h}px;">${itemsHtml}</div>
+            <div class="pc-layout-stage" data-layout-stage="1" style="min-height:${h}px;">${emptyHint}${itemsHtml}</div>
             ${rightRailHtml}
           </div>
         </section>`;
@@ -1240,16 +1129,16 @@
         }
       }
 
-      function renderBannerHTML(isExport) {
+      function renderBannerHTML() {
         const bn = state.page.banner || defaultBanner();
         if (!bn.enabled) return '';
-        return `<div data-maker-role="announcement" class="pc-banner-preview" style="background:${normalizeCssColor(bn.bgColor, '#ff0000')};color:${normalizeCssColor(bn.textColor, '#000000')};font-size:${bn.fontSize || 13}px;">${escapeHtml(bn.text || '')}</div>`;
+        return `<div class="pc-banner-preview" style="background:${normalizeCssColor(bn.bgColor, '#0f172a')};color:${normalizeCssColor(bn.textColor, '#ffffff')};font-size:${bn.fontSize || 13}px;">${escapeHtml(bn.text || '')}</div>`;
       }
 
-      function renderNavbarHTML(isExport) {
+      function renderNavbarHTML() {
         const nv = state.page.navbar || defaultNavbar();
         if (!nv.enabled) return '';
-        return `<header data-maker-role="navbar" style="background:${normalizeCssColor(nv.bgColor, '#b9a4d6')};color:${normalizeCssColor(nv.textColor, '#1e1b4b')};"><div class="pc-navbar-preview"><div class="pc-nav-brand">${escapeHtml(nv.title || 'Site')}</div></div></header>`;
+        return `<header style="background:${normalizeCssColor(nv.bgColor, '#f1f5f9')};color:${normalizeCssColor(nv.textColor, '#0f172a')};"><div class="pc-navbar-preview"><div class="pc-nav-brand">${escapeHtml(nv.title || 'Site')}</div></div></header>`;
       }
 
       function bindLayoutStageInteractions() {
@@ -1322,7 +1211,6 @@
       function renderCanvas() {
         const activePg = getActivePage();
         ensurePageChromeDefaults(state.page);
-        ensureAllUsedFontsLoaded();
         pageSurfaceEl.style.setProperty('background-color', normalizeCssColor(state.page.bgColor, '#ffffff'), 'important');
         pageSurfaceEl.style.fontFamily = state.page.fontFamily || FONT_OPTIONS[0].value;
         pageBodyInnerEl.style.padding = (state.page.pagePadding ?? 28) + 'px 16px';
@@ -1332,8 +1220,8 @@
         blockCountEl.textContent = state.blocks.length + (state.blocks.length === 1 ? ' block' : ' blocks');
         canvasFrameEl.classList.toggle('canvas-preview', previewMode);
 
-        canvasBannerMountEl.innerHTML = renderBannerHTML(false);
-        canvasNavbarMountEl.innerHTML = renderNavbarHTML(false);
+        canvasBannerMountEl.innerHTML = renderBannerHTML();
+        canvasNavbarMountEl.innerHTML = renderNavbarHTML();
 
         if (state.blocks.length === 0) {
           canvasContentEl.innerHTML = `<div class="canvas-empty"><strong>Your webpage is empty</strong></div>`;
@@ -1341,7 +1229,7 @@
         }
 
         canvasContentEl.innerHTML = state.blocks.map((b, idx) => `
-          <div class="block-wrapper ${b.id === selectedBlockId && !previewMode ? 'selected' : ''}" data-id="${b.id}" data-index="${idx}" draggable="${!previewMode && b.type !== 'layout'}">
+          <div class="block-wrapper ${b.id === selectedBlockId && !previewMode ? 'selected' : ''}" data-id="${b.id}" data-index="${idx}">
             <div class="block-actions">
               <span class="b-type">${b.type}</span>
               <button type="button" class="edit-btn" data-action="edit">✎</button>
@@ -1404,49 +1292,49 @@
       }
 
       function renderLayoutInspector(b) {
-        const lr = b.leftRail || { enabled: false, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2' };
-        const rr = b.rightRail || { enabled: false, width: 56, bgColor: '#4da6ff', borderColor: '#ff9aa2' };
+        const lr = b.leftRail || { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1' };
+        const rr = b.rightRail || { enabled: false, width: 120, bgColor: '#f1f5f9', borderColor: '#cbd5e1' };
         const items = b.items || [];
         const selItem = items.find(x => x.id === b.selectedItemId) || items[0] || null;
 
         let html = `
-          <div class="form-label">Presets</div>
+          <div class="form-label">Starting Frame</div>
           <div class="layout-preset-row">
-            <button type="button" class="btn-top" data-layout-preset="rails" style="font-size:10px;">3-Rail</button>
+            <button type="button" class="btn-top" data-layout-preset="blank" style="font-size:10px;">Blank</button>
+            <button type="button" class="btn-top" data-layout-preset="twocol" style="font-size:10px;">2-Col</button>
             <button type="button" class="btn-top" data-layout-preset="sidebar" style="font-size:10px;">Sidebar</button>
-            <button type="button" class="btn-top" data-layout-preset="floating" style="font-size:10px;">Floating</button>
           </div>
-          ${fieldRange('Stage Height', 'height', b.height || 460, 180, 900, 'px')}
-          ${fieldColor('Stage Background', 'bgColor', b.bgColor || '#ff1e1e', true)}
+          ${fieldRange('Stage Height', 'height', b.height || 340, 160, 900, 'px')}
+          ${fieldColor('Stage Background', 'bgColor', b.bgColor || '#f8fafc', true)}
           <div class="form-group"><label class="checkbox-row"><input type="checkbox" data-prop="snapGrid" data-type="bool" ${b.snapGrid !== false ? 'checked' : ''} /> Snap grid overlay</label></div>
           <div class="insp-section">
-            <div class="insp-section-head"><span>Side Rails</span></div>
+            <div class="insp-section-head"><span>Optional Side Rails</span></div>
             <div class="insp-section-body">
               <label class="checkbox-row" style="margin-bottom:6px;"><input type="checkbox" id="lrEnabled" ${lr.enabled ? 'checked' : ''} /> Left Rail</label>
               <div class="color-row" style="margin-bottom:8px;">
-                <input type="color" class="color-swatch" id="lrColor" value="${InspectorStyleControls.toHex6(lr.bgColor, '#4da6ff')}" />
-                <input type="number" class="form-input" id="lrWidth" value="${lr.width || 56}" min="24" max="220" placeholder="Width px" />
+                <input type="color" class="color-swatch" id="lrColor" value="${InspectorStyleControls.toHex6(lr.bgColor, '#f1f5f9')}" />
+                <input type="number" class="form-input" id="lrWidth" value="${lr.width || 120}" min="24" max="260" placeholder="Width px" />
               </div>
               <label class="checkbox-row" style="margin-bottom:6px;"><input type="checkbox" id="rrEnabled" ${rr.enabled ? 'checked' : ''} /> Right Rail</label>
               <div class="color-row">
-                <input type="color" class="color-swatch" id="rrColor" value="${InspectorStyleControls.toHex6(rr.bgColor, '#4da6ff')}" />
-                <input type="number" class="form-input" id="rrWidth" value="${rr.width || 56}" min="24" max="220" placeholder="Width px" />
+                <input type="color" class="color-swatch" id="rrColor" value="${InspectorStyleControls.toHex6(rr.bgColor, '#f1f5f9')}" />
+                <input type="number" class="form-input" id="rrWidth" value="${rr.width || 120}" min="24" max="260" placeholder="Width px" />
               </div>
             </div>
           </div>
-          <div class="form-label"><span>Items (${items.length})</span><span style="display:flex;gap:4px;"><button type="button" class="btn-top primary" id="addLayoutCardBtn" style="height:22px;font-size:10px;">+ Card</button><button type="button" class="btn-top" id="addLayoutTextBtn" style="height:22px;font-size:10px;">+ Text</button></span></div>
+          <div class="form-label"><span>Items (${items.length})</span><span style="display:flex;gap:4px;"><button type="button" class="btn-top primary" id="addLayoutCardBtn" style="height:22px;font-size:10px;">+ Box</button><button type="button" class="btn-top" id="addLayoutTextBtn" style="height:22px;font-size:10px;">+ Text</button></span></div>
           ${items.map(it => `<div class="layout-item-chip ${selItem && it.id === selItem.id ? 'active' : ''}" data-pick-layout-item="${escapeHtml(it.id)}"><span>${escapeHtml(it.text || it.kind)}</span><button type="button" data-del-layout-item="${escapeHtml(it.id)}" style="color:#fda4af;">✕</button></div>`).join('')}
         `;
 
         if (selItem) {
           html += `<hr class="form-divider" />
             <div class="form-label">Selected Item</div>
-            <div class="form-group"><input type="text" class="form-input" id="liText" value="${escapeHtml(selItem.text || '')}" placeholder="Title" /></div>
-            <div class="form-group"><input type="text" class="form-input" id="liSubtext" value="${escapeHtml(selItem.subtext || '')}" placeholder="Subtitle" /></div>
+            <div class="form-group"><input type="text" class="form-input" id="liText" value="${escapeHtml(selItem.text || '')}" placeholder="Label" /></div>
+            <div class="form-group"><input type="text" class="form-input" id="liSubtext" value="${escapeHtml(selItem.subtext || '')}" placeholder="Notes" /></div>
             <div class="color-row" style="margin-bottom:10px;">
-              <input type="color" class="color-swatch" id="liBg" value="${InspectorStyleControls.toHex6(selItem.bgColor, '#050505')}" />
-              <input type="color" class="color-swatch" id="liColor" value="${InspectorStyleControls.toHex6(selItem.textColor, '#ffffff')}" />
-              <input type="number" class="form-input" id="liRadius" value="${selItem.radius ?? 12}" min="0" max="40" placeholder="Radius" />
+              <input type="color" class="color-swatch" id="liBg" value="${InspectorStyleControls.toHex6(selItem.bgColor, '#ffffff')}" />
+              <input type="color" class="color-swatch" id="liColor" value="${InspectorStyleControls.toHex6(selItem.textColor, '#0f172a')}" />
+              <input type="number" class="form-input" id="liRadius" value="${selItem.radius ?? 10}" min="0" max="40" placeholder="Radius" />
             </div>`;
         }
         return html;
@@ -1524,7 +1412,7 @@
           const bindRail = (enId, colId, wId, railKey) => {
             const en = document.getElementById(enId), col = document.getElementById(colId), w = document.getElementById(wId);
             const sync = () => {
-              b[railKey] = { ...(b[railKey] || {}), enabled: Boolean(en?.checked), bgColor: col?.value || '#4da6ff', width: Number(w?.value || 56) };
+              b[railKey] = { ...(b[railKey] || {}), enabled: Boolean(en?.checked), bgColor: col?.value || '#f1f5f9', width: Number(w?.value || 120) };
               renderCanvas();
               saveToStorage();
             };
@@ -1536,13 +1424,13 @@
           bindRail('rrEnabled', 'rrColor', 'rrWidth', 'rightRail');
 
           document.getElementById('addLayoutCardBtn')?.addEventListener('click', () => {
-            const ni = createLayoutItem('card', 10, 10, 36, 28, 'New Card');
+            const ni = createLayoutItem('card', 8, 8, 38, 30, 'Box');
             b.items.push(ni);
             b.selectedItemId = ni.id;
             renderCanvas(); renderInspector(); saveToStorage();
           });
           document.getElementById('addLayoutTextBtn')?.addEventListener('click', () => {
-            const ni = createLayoutItem('text', 20, 20, 40, 14, 'Floating Text');
+            const ni = createLayoutItem('text', 16, 16, 40, 14, 'Text');
             ni.bgColor = 'rgba(255,255,255,0.9)'; ni.textColor = '#0f172a';
             b.items.push(ni);
             b.selectedItemId = ni.id;
@@ -1567,7 +1455,7 @@
               if (liSub) selItem.subtext = liSub.value;
               if (liBg) selItem.bgColor = liBg.value;
               if (liCol) selItem.textColor = liCol.value;
-              if (liRad) selItem.radius = Number(liRad.value || 12);
+              if (liRad) selItem.radius = Number(liRad.value || 10);
               renderCanvas(); saveToStorage();
             };
             [liText, liSub, liBg, liCol, liRad].forEach(inp => inp?.addEventListener('input', syncItem));
@@ -1600,14 +1488,14 @@
         const layoutEls = Array.from(doc.querySelectorAll('[data-maker-block="layout"]'));
         const blocks = layoutEls.map(el => {
           const blk = createBlock('layout');
-          blk.height = parseInt(el.style.minHeight, 10) || 460;
-          blk.bgColor = el.style.backgroundColor || '#ff1e1e';
+          blk.height = parseInt(el.style.minHeight, 10) || 340;
+          blk.bgColor = el.style.backgroundColor || '#f8fafc';
           const stage = el.querySelector('[data-layout-stage="1"]');
           if (stage) {
             blk.items = Array.from(stage.querySelectorAll('[data-layout-item-id]')).map(itEl => ({
               ...createLayoutItem('card', parseFloat(itEl.style.left) || 0, parseFloat(itEl.style.top) || 0, parseFloat(itEl.style.width) || 30, parseFloat(itEl.style.height) || 25, itEl.textContent.trim()),
-              bgColor: itEl.style.backgroundColor || '#050505',
-              textColor: itEl.style.color || '#ffffff'
+              bgColor: itEl.style.backgroundColor || '#ffffff',
+              textColor: itEl.style.color || '#0f172a'
             }));
           }
           return blk;
